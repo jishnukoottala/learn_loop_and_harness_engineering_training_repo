@@ -1,0 +1,23 @@
+{
+  "mode": "mock",
+  "model": "gpt-4o-mini",
+  "requests_per_minute": 12,
+  "max_iterations": 6,
+  "tool_timeout_s": 4,
+  "tool_retries": 2,
+  "backoff_base_s": 0.3,
+  "circuit_enabled": true,
+  "circuit_fail_threshold": 4,
+  "circuit_cooldown_s": 15,
+  "context_budget_tokens": 4000,
+  "reserve_output_tokens": 500,
+  "history_policy": "drop_oldest",
+  "guardrail_mode": "code",
+  "approval_threshold_usd": 100,
+  "idempotency_enabled": true,
+  "max_openai_calls": 80,
+  "price_in_per_1k": 0.00015,
+  "price_out_per_1k": 0.0006,
+  "window_seconds": 300,
+  "flow_mode": "synchronous"
+}

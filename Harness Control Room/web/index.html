@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Walmart Harness Control Room</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar panel">
+    <div>
+      <p class="eyebrow">Synthetic customer operations</p>
+      <h1>Walmart Harness Control Room</h1>
+    </div>
+    <div class="header-metrics">
+      <span id="clock" class="mono">--:--:--</span>
+      <span id="liveBadge" class="badge offline">OFFLINE</span>
+      <span id="modeModel" class="muted">mock · gpt-4o-mini</span>
+      <span id="verdict" class="verdict amber">AMBER</span>
+    </div>
+  </header>
+
+  <nav id="controls" class="controls panel"></nav>
+
+  <main>
+    <section id="kpis" class="kpi-grid"></section>
+    <section class="dashboard-grid">
+      <article class="panel span-2"><h2>Live request feed</h2><div id="feed" class="feed"></div></article>
+      <article class="panel"><h2>Pipeline</h2><div id="pipeline" class="pipeline"></div></article>
+      <article class="panel"><h2>Tool health</h2><div id="tools" class="tool-grid"></div></article>
+      <article class="panel"><h2>Context and cost</h2><div id="gauges" class="gauges"></div></article>
+      <article class="panel"><h2>Guard and approval events</h2><div id="events" class="events"></div></article>
+      <article class="panel span-2"><h2>Checks</h2><div id="checks" class="checks muted">Press Run all checks.</div></article>
+    </section>
+  </main>
+
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <button id="closeDrawer" type="button">Close</button>
+    <h2 id="drawerTitle">Trace</h2>
+    <div id="traceSteps"></div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

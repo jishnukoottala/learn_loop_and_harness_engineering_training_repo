@@ -1,0 +1,14 @@
+"""Lab-scale settings."""
+
+import os
+
+
+BUDGET = int(os.environ.get("LAB_BUDGET", 1000))
+OUTPUT_RESERVE = 200
+SOFT_LIMIT = 0.80
+KEEP_LAST_TURNS = 2
+MAX_RESULT_TOKENS = 110
+RETRIEVE_TOP_K = 3
+RELEVANCE_FLOOR = 0.10
+MAX_TURNS = 12
+PRICE_PER_MTOK = 2.00

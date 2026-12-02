@@ -1,0 +1,1 @@
+Set-Location 'C:\Users\aiuser69\Documents\Harness_and_Loop_Engineering\Day2_case1'; & 'C:\Python315\python.exe' -c "import json;print(len(json.load(open('agent_config.json'))))"

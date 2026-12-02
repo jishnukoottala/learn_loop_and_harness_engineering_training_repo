@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory Exception Agent Architecture</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --panel: #111c2e;
+      --line: #31425c;
+      --text: #f4f7fb;
+      --muted: #b8c5d8;
+      --teal: #087f7b;
+      --amber: #a86408;
+      --blue: #2563a9;
+      --slate: #475569;
+      --grey: #515b68;
+      --green: #147d4b;
+      --red: #a62d35;
+      --focus: #8dd7ff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.45 Arial, sans-serif;
+    }
+    button, select, input { font: inherit; }
+    button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    header {
+      padding: 24px clamp(18px, 4vw, 52px) 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 { margin: 0 0 6px; font-size: clamp(1.7rem, 3vw, 2.5rem); }
+    h2 { margin: 0 0 14px; font-size: 1.3rem; }
+    p { margin: 0; color: var(--muted); }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(290px, 1fr);
+      gap: 20px;
+      padding: 20px clamp(18px, 4vw, 52px) 40px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .architecture { display: grid; gap: 12px; }
+    .architecture-row {
+      display: grid;
+      grid-template-columns: 130px minmax(0, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+    .layer-label {
+      display: grid;
+      place-items: center;
+      min-height: 84px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-align: center;
+      padding: 10px;
+    }
+    .blocks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+    }
+    .block {
+      min-height: 84px;
+      border: 2px solid rgba(255,255,255,.35);
+      border-radius: 10px;
+      color: white;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform .15s, filter .15s;
+    }
+    .block:hover { transform: translateY(-2px); filter: brightness(1.12); }
+    .block strong { display: block; font-size: 1rem; }
+    .block small { display: block; margin-top: 7px; color: #f1f5f9; }
+    .teal { background: var(--teal); }
+    .amber { background: var(--amber); }
+    .blue { background: var(--blue); }
+    .slate { background: var(--slate); }
+    .grey { background: var(--grey); }
+    #block-details {
+      margin-top: 16px;
+      min-height: 96px;
+      border-left: 4px solid var(--focus);
+      padding: 12px 14px;
+      background: #0d1728;
+    }
+    #block-details strong { display: block; margin-bottom: 5px; }
+    .sidebar { display: grid; gap: 20px; align-content: start; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .action {
+      border: 1px solid #7791b4;
+      border-radius: 7px;
+      color: var(--text);
+      background: #21324c;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    .action:hover { background: #2c4365; }
+    .controls { display: grid; gap: 13px; }
+    .control {
+      display: grid;
+      grid-template-columns: minmax(145px, 1fr) minmax(120px, 1fr);
+      gap: 10px;
+      align-items: center;
+    }
+    .control label { color: var(--muted); overflow-wrap: anywhere; }
+    .control select, .control input[type="range"] {
+      width: 100%;
+      color: var(--text);
+      background: #0d1728;
+    }
+    .check-wrap { display: flex; justify-content: flex-start; }
+    .check-wrap input { width: 22px; height: 22px; }
+    .range-wrap { display: grid; grid-template-columns: 1fr 42px; gap: 8px; }
+    .range-value { text-align: right; font-variant-numeric: tabular-nums; }
+    .copy-row { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+    #copy-status { color: var(--muted); font-size: .9rem; }
+    .kpis {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      border-radius: 11px;
+      padding: 15px;
+      border: 2px solid rgba(255,255,255,.25);
+    }
+    .kpi.pass { background: var(--green); }
+    .kpi.fail { background: var(--red); }
+    .kpi strong { display: block; }
+    .kpi-value { font-size: 1.7rem; font-weight: 700; margin: 5px 0 2px; }
+    .kpi-target { color: #f3f6fa; }
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .architecture-row { grid-template-columns: 1fr; }
+      .layer-label { min-height: 42px; }
+      .control { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Autonomous Inventory Exception Agent</h1>
+    <p>Explore the architecture, tune its configuration, and see predicted KPI effects immediately.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="architecture-title">
+      <h2 id="architecture-title">Architecture</h2>
+      <div class="architecture" id="architecture"></div>
+      <aside id="block-details" aria-live="polite">
+        <strong>Select a block</strong>
+        <span>Click any architecture block to see what it owns and which KPIs it influences.</span>
+      </aside>
+    </section>
+
+    <aside class="sidebar">
+      <section class="panel" aria-labelledby="controls-title">
+        <h2 id="controls-title">Configuration</h2>
+        <div class="presets">
+          <button class="action preset" data-preset="balanced">Balanced</button>
+          <button class="action preset" data-preset="naive">Naive</button>
+          <button class="action preset" data-preset="over">Over-engineered</button>
+        </div>
+        <div class="controls" id="controls"></div>
+        <div class="copy-row">
+          <button class="action" id="copy-config">Copy config</button>
+          <span id="copy-status" role="status"></span>
+        </div>
+      </section>
+    </aside>
+
+    <section class="kpis" id="kpis" aria-label="Predicted KPIs"></section>
+  </main>
+
+  <script src="model.js"></script>
+  <script>
+    "use strict";
+
+    const layers = [
+      {
+        name: "Orchestration", color: "teal", blocks: [
+          ["Exception queue", [], "Owns intake and prioritisation of fulfillment exceptions.", "None directly"],
+          ["Router", [], "Owns routing each exception to the appropriate agent path.", "None directly"]
+        ]
+      },
+      {
+        name: "Loop", color: "amber", blocks: [
+          ["Perceive", [], "Owns collecting the latest facts needed for a turn.", "None directly"],
+          ["Reason", [], "Owns selecting the next decision from the assembled context.", "Correct resolution"],
+          ["Act", [], "Owns proposing the selected tool action.", "Auto-resolution"],
+          ["Observe", [], "Owns incorporating tool outcomes into the next turn.", "Iterations per case"],
+          ["Reflect", ["reflection_step"], "Owns checking progress and revising the plan before continuing.", "Correct resolution, iterations, cost"]
+        ]
+      },
+      {
+        name: "Harness", color: "blue", blocks: [
+          ["Context assembly", ["policy_in_context"], "Owns selecting and ordering the information shown to the reasoner.", "Correct resolution, cost, unsafe actions"],
+          ["Memory and state", ["case_memory"], "Owns durable case facts and progress between stateless turns.", "Correct resolution, iterations, cost"],
+          ["Tool interface", ["alt_source_tool"], "Owns typed access to inventory and fulfillment capabilities.", "Auto-resolution, correct resolution"],
+          ["Guardrails", ["guardrail_mode", "approval_threshold_units", "untrusted_text_isolation"], "Owns enforceable action limits, approvals, and isolation of untrusted text.", "Unsafe actions, auto-resolution, escalation precision"],
+          ["Runtime", ["max_iterations", "tool_retries", "stuck_detection"], "Owns bounded execution, retries, and detection of stalled loops.", "Iterations, cost, p95 time, correctness"],
+          ["Observability", ["tracing"], "Owns the evidence needed to inspect and replay every action.", "Audit coverage"]
+        ]
+      },
+      {
+        name: "Model layer", color: "slate", blocks: [
+          ["Reasoner adapter", ["model_tier"], "Owns the swappable model boundary used for each decision.", "Correctness, cost, time"]
+        ]
+      },
+      {
+        name: "Backends", color: "grey", blocks: [
+          ["Inventory data", [], "Owns synthetic on-hand inventory records.", "None directly"],
+          ["Shipments data", [], "Owns synthetic shipment status and event records.", "None directly"],
+          ["Transfer system", [], "Owns execution of synthetic inventory transfers.", "None directly"],
+          ["Ticketing", [], "Owns synthetic escalation and exception tickets.", "None directly"]
+        ]
+      }
+    ];
+
+    const schema = {
+      model_tier: { type: "select", options: ["small", "standard", "reasoning"] },
+      policy_in_context: { type: "boolean" },
+      case_memory: { type: "boolean" },
+      alt_source_tool: { type: "boolean" },
+      reflection_step: { type: "boolean" },
+      guardrail_mode: { type: "select", options: ["code", "prompt_only"] },
+      approval_threshold_units: { type: "range", min: 0, max: 500, step: 10 },
+      untrusted_text_isolation: { type: "boolean" },
+      max_iterations: { type: "range", min: 2, max: 12, step: 1 },
+      tool_retries: { type: "range", min: 0, max: 3, step: 1 },
+      stuck_detection: { type: "boolean" },
+      tracing: { type: "select", options: ["off", "summary", "full"] }
+    };
+
+    const presets = {
+      balanced: { ...ArchModel.DEFAULTS },
+      naive: {
+        model_tier: "small", policy_in_context: false, case_memory: false,
+        alt_source_tool: false, reflection_step: false, guardrail_mode: "prompt_only",
+        approval_threshold_units: 500, untrusted_text_isolation: false,
+        max_iterations: 3, tool_retries: 0, stuck_detection: false, tracing: "off"
+      },
+      over: {
+        model_tier: "reasoning", policy_in_context: true, case_memory: true,
+        alt_source_tool: true, reflection_step: true, guardrail_mode: "code",
+        approval_threshold_units: 100, untrusted_text_isolation: true,
+        max_iterations: 12, tool_retries: 3, stuck_detection: true, tracing: "full"
+      }
+    };
+
+    let current = { ...ArchModel.DEFAULTS };
+
+    function renderArchitecture() {
+      const host = document.getElementById("architecture");
+      for (const layer of layers) {
+        const row = document.createElement("div");
+        row.className = "architecture-row";
+        const label = document.createElement("div");
+        label.className = `layer-label ${layer.color}`;
+        label.textContent = layer.name;
+        const blocks = document.createElement("div");
+        blocks.className = "blocks";
+        for (const [name, keys, owns, influences] of layer.blocks) {
+          const button = document.createElement("button");
+          button.className = `block ${layer.color}`;
+          button.innerHTML = `<strong>${name}</strong><small>${keys.length ? keys.join(", ") : "No config keys"}</small>`;
+          button.addEventListener("click", () => {
+            document.getElementById("block-details").innerHTML =
+              `<strong>${name}</strong><span>${owns} KPIs influenced: ${influences}.</span>`;
+          });
+          blocks.appendChild(button);
+        }
+        row.append(label, blocks);
+        host.appendChild(row);
+      }
+    }
+
+    function renderControls() {
+      const host = document.getElementById("controls");
+      for (const [key, spec] of Object.entries(schema)) {
+        const row = document.createElement("div");
+        row.className = "control";
+        const label = document.createElement("label");
+        label.htmlFor = `control-${key}`;
+        label.textContent = key;
+        let input;
+        if (spec.type === "select") {
+          input = document.createElement("select");
+          for (const optionValue of spec.options) {
+            const option = document.createElement("option");
+            option.value = optionValue;
+            option.textContent = optionValue;
+            input.appendChild(option);
+          }
+        } else if (spec.type === "boolean") {
+          const wrap = document.createElement("div");
+          wrap.className = "check-wrap";
+          input = document.createElement("input");
+          input.type = "checkbox";
+          wrap.appendChild(input);
+          row.append(label, wrap);
+        } else {
+          const wrap = document.createElement("div");
+          wrap.className = "range-wrap";
+          input = document.createElement("input");
+          input.type = "range";
+          input.min = spec.min;
+          input.max = spec.max;
+          input.step = spec.step;
+          const value = document.createElement("span");
+          value.className = "range-value";
+          value.id = `value-${key}`;
+          wrap.append(input, value);
+          row.append(label, wrap);
+        }
+        input.id = `control-${key}`;
+        input.dataset.key = key;
+        input.addEventListener("input", () => {
+          current[key] = spec.type === "boolean" ? input.checked
+            : spec.type === "range" ? Number(input.value) : input.value;
+          update();
+        });
+        if (spec.type === "select") row.append(label, input);
+        if (spec.type !== "boolean" && spec.type !== "range") {
+          input.setAttribute("aria-label", key);
+        }
+        host.appendChild(row);
+      }
+    }
+
+    function syncControls() {
+      for (const [key, spec] of Object.entries(schema)) {
+        const input = document.getElementById(`control-${key}`);
+        if (spec.type === "boolean") input.checked = current[key];
+        else input.value = current[key];
+        if (spec.type === "range") {
+          document.getElementById(`value-${key}`).textContent = current[key];
+        }
+      }
+    }
+
+    function format(key, value) {
+      if (["auto", "correct", "unsafe", "esc", "audit"].includes(key)) return `${(value * 100).toFixed(1)}%`;
+      if (key === "cost") return `$${value.toFixed(3)}`;
+      if (key === "lat") return `${value.toFixed(1)}s`;
+      return value.toFixed(2);
+    }
+
+    function passes(value, target) {
+      if (target.operator === ">=") return value >= target.value;
+      if (target.operator === "<=") return value <= target.value;
+      return value === target.value;
+    }
+
+    function renderKpis() {
+      const values = ArchModel.predict(current);
+      const host = document.getElementById("kpis");
+      host.replaceChildren();
+      for (const [key, target] of Object.entries(ArchModel.TARGETS)) {
+        const tile = document.createElement("article");
+        const passed = passes(values[key], target);
+        tile.className = `kpi ${passed ? "pass" : "fail"}`;
+        tile.innerHTML = `<strong>${target.name}</strong><div class="kpi-value">${format(key, values[key])}</div>`
+          + `<div class="kpi-target">Target ${target.operator} ${format(key, target.value)} · ${passed ? "PASS" : "FAIL"}</div>`;
+        host.appendChild(tile);
+      }
+    }
+
+    function update() {
+      syncControls();
+      renderKpis();
+      document.getElementById("copy-status").textContent = "";
+    }
+
+    document.querySelectorAll(".preset").forEach((button) => {
+      button.addEventListener("click", () => {
+        current = { ...presets[button.dataset.preset] };
+        update();
+      });
+    });
+
+    document.getElementById("copy-config").addEventListener("click", async () => {
+      const text = JSON.stringify(current);
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("copy-status").textContent = "Copied.";
+      } catch (error) {
+        document.getElementById("copy-status").textContent = "Copy unavailable; use a local server.";
+      }
+    });
+
+    renderArchitecture();
+    renderControls();
+    update();
+  </script>
+</body>
+</html>
