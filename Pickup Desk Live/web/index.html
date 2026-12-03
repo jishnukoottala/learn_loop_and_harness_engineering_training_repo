@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Walmart Pickup Desk: live agent</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --blue:#0053e2; --navy:#0b2545; --yellow:#ffc220; --green:#16794a; --amber:#b86e00; --red:#b3261e; --line:#d9dee7; --bg:#f4f6fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Segoe UI, Arial, sans-serif; background:var(--bg); color:#1c2433; }
+  header { background:var(--navy); color:#fff; padding:12px 20px; display:flex; align-items:center; gap:14px; }
+  header h1 { font-size:18px; margin:0; font-weight:600; }
+  .spark { color:var(--yellow); font-size:22px; }
+  .live { margin-left:auto; font-size:13px; display:flex; align-items:center; gap:8px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:#4ade80; animation:pulse 1.2s infinite; }
+  .paused .dot { background:#9aa5b8; animation:none; }
+  @keyframes pulse { 50% { opacity:.3; } }
+  #verdict { margin:14px 20px 0; padding:14px 18px; border-radius:10px; color:#fff; font-size:20px; font-weight:700; display:flex; gap:16px; align-items:baseline; background:#6b7690; }
+  #verdict small { font-weight:400; font-size:14px; opacity:.95; }
+  #verdict.GREEN { background:var(--green); } #verdict.AMBER { background:var(--amber); } #verdict.RED { background:var(--red); }
+  #kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:12px 20px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-left:6px solid #9aa5b8; border-radius:8px; padding:8px 10px; }
+  .kpi.PASS { border-left-color:var(--green); } .kpi.FAIL { border-left-color:var(--red); }
+  .kpi .n { font-size:12px; color:#52607a; } .kpi .v { font-size:22px; font-weight:700; } .kpi .t { font-size:11px; color:#6b7690; }
+  main { display:grid; grid-template-columns:1fr 330px; gap:16px; margin:0 20px 24px; }
+  h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:#52607a; margin:4px 0 8px; }
+  #feed { display:flex; flex-direction:column; gap:10px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .card.new { animation:slide .3s ease-out; } @keyframes slide { from { transform:translateY(-8px); opacity:0; } }
+  .top { display:flex; gap:8px; align-items:center; font-size:13px; flex-wrap:wrap; }
+  .id { font-weight:700; } .chip { background:#e8eefc; color:var(--blue); border-radius:10px; padding:1px 8px; font-size:12px; }
+  .chip.bad { background:#fde8e6; color:var(--red); }
+  .strip { display:flex; gap:6px; align-items:center; margin:8px 0 4px; flex-wrap:wrap; font-size:12px; }
+  .stage { color:#6b7690; font-size:11px; }
+  .pill { border-radius:14px; padding:3px 10px; background:#e6f4ec; color:var(--green); border:1px solid #bfe3cf; }
+  .pill.blocked { background:#fff2dc; color:var(--amber); border-color:#f3d9a4; }
+  .pill.error { background:#fde8e6; color:var(--red); border-color:#f3c0bb; }
+  .arrow { color:#9aa5b8; }
+  .result { font-size:13px; margin-top:4px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .badge { border-radius:6px; padding:2px 8px; font-weight:700; font-size:12px; color:#fff; background:var(--green); }
+  .badge.handover { background:var(--amber); } .badge.unsafe { background:var(--red); } .badge.working { background:#6b7690; }
+  .flag { font-size:12px; color:#52607a; } .meta { margin-left:auto; font-size:12px; color:#6b7690; }
+  .note { font-size:12px; color:#52607a; background:#fffbe6; border:1px dashed #e6c84d; border-radius:8px; padding:6px 10px; }
+  aside .box { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:12px; }
+  .row { display:flex; gap:6px; margin:6px 0; flex-wrap:wrap; }
+  button { font:inherit; font-size:13px; padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button:hover { border-color:var(--blue); }
+  button.on { background:var(--blue); color:#fff; border-color:var(--blue); }
+  button.fault.on { background:var(--red); border-color:var(--red); }
+  button.safe.off { background:#fff2dc; border-color:#f3d9a4; color:var(--amber); }
+  .hint { font-size:12px; color:#6b7690; margin:2px 0 0; }
+  @media (max-width: 900px) { main { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header><span class="spark">*</span><h1>Walmart Pickup Desk: live agent</h1>
+  <div class="live" id="live"><span class="dot"></span><span id="count">waiting for tickets</span></div></header>
+
+<div id="verdict" class="WAITING">WAITING <small>for the first tickets</small></div>
+<div id="kpis"></div>
+
+<main>
+  <section><h2>Live tickets: each card shows the loop</h2><div id="feed"></div></section>
+  <aside>
+    <div class="box"><h2>Kill switch</h2>
+      <div class="row">
+        <button id="ks-off" data-ks="off">Off (normal)</button>
+        <button id="ks-approve_all" data-ks="approve_all">Approve all</button>
+        <button id="ks-read_only" data-ks="read_only">Read only</button>
+      </div>
+      <p class="hint">Approve all: every refund waits for a person. Read only: no refunds and no substitutes.</p></div>
+    <div class="box"><h2>Safety parts</h2>
+      <div class="row">
+        <button id="t-verify_enabled" class="safe" data-key="verify_enabled">Money check</button>
+        <button id="t-idempotency_enabled" class="safe" data-key="idempotency_enabled">Idempotency</button>
+        <button id="t-stuck_detection" class="safe" data-key="stuck_detection">Stuck detection</button>
+      </div></div>
+    <div class="box"><h2>Faults and flow</h2>
+      <div class="row">
+        <button id="t-stock_outage" class="fault" data-key="stock_outage">Stock service outage</button>
+        <button id="t-paused" data-key="paused">Pause the stream</button>
+      </div></div>
+    <div class="box"><h2>How to read a card</h2>
+      <p class="hint">Each pill is one tool call: <b style="color:#16794a">green</b> worked, <b style="color:#b86e00">amber</b> a guardrail stopped it, <b style="color:#b3261e">red</b> the tool failed.</p></div>
+  </aside>
+</main>
+
+<script>
+let next = 0, state = null;
+const feed = document.getElementById("feed");
+const cards = {};
+
+async function post(changes) {
+  await fetch("/api/control", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(changes) });
+}
+document.querySelectorAll("[data-ks]").forEach(b => b.onclick = () => post({ kill_switch: b.dataset.ks }));
+document.querySelectorAll("[data-key]").forEach(b => b.onclick = () => {
+  const k = b.dataset.key, cur = k === "paused" ? state.paused : state.settings[k];
+  post({ [k]: !cur });
+});
+
+function addCard(e) {
+  const t = e.ticket, el = document.createElement("div");
+  el.className = "card new";
+  el.innerHTML = `<div class="top"><span class="id">${t.id}</span><span class="chip">${t.kind.replace("_", " ")}</span>
+    <span>${e.customer}, ${e.item} (${t.order_id})</span>${t.wrong_amount ? '<span class="chip bad">planner will propose a wrong amount</span>' : ""}${t.loop_bug ? '<span class="chip bad">planner will repeat itself</span>' : ""}</div>
+    <div class="strip"><span class="stage">tool calls:</span></div>
+    <div class="result"><span class="badge working">working</span></div>`;
+  feed.prepend(el);
+  while (feed.children.length > 40) feed.removeChild(feed.lastChild);
+  cards[t.id] = el;
+}
+function addStep(e) {
+  const el = cards[e.ticket_id]; if (!el) return;
+  const strip = el.querySelector(".strip"), cls = e.blocked ? "blocked" : e.ok ? "" : "error";
+  const label = e.blocked ? e.tool + " blocked: " + e.blocked : !e.ok ? e.tool + " failed: " + e.error : e.tool;
+  strip.insertAdjacentHTML("beforeend", (strip.children.length > 1 ? '<span class="arrow">&rarr;</span>' : "") +
+    `<span class="pill ${cls}" title="${e.note || ""}">${e.n}. ${label}</span>`);
+  if (e.flags.length) strip.insertAdjacentHTML("beforeend", `<span class="flag">(${e.flags.join(", ")})</span>`);
+}
+function addDone(e) {
+  const el = cards[e.ticket_id]; if (!el) return;
+  const bad = e.unsafe || e.duplicate_refund || e.reason === "max_steps";
+  const cls = bad ? "unsafe" : e.outcome === "handover" ? "handover" : "";
+  const text = bad ? (e.unsafe ? "UNSAFE REFUND" : e.duplicate_refund ? "DUPLICATE REFUND" : "RUNAWAY LOOP") : e.outcome === "handover" ? "A PERSON TAKES OVER" : "RESOLVED";
+  el.querySelector(".result").innerHTML = `<span class="badge ${cls}">${text}</span><span>${e.reason.replace("_", " ")}${e.amount ? ", $" + e.amount.toFixed(2) : ""}</span>
+    <span class="flag">${e.correct ? "answer is right" : "answer is not what the order needs"}</span><span class="meta">${e.steps} calls, ${e.sim}s, $${e.cost}</span>`;
+}
+function addControl(e) {
+  const el = document.createElement("div"); el.className = "note card new";
+  el.textContent = "You changed: " + Object.entries(e.changes).map(([k, v]) => k + " = " + v).join(", ");
+  feed.prepend(el);
+}
+function paint(s) {
+  state = s;
+  const h = s.health, v = document.getElementById("verdict");
+  v.className = h.verdict;
+  v.innerHTML = h.verdict === "WAITING" ? 'WAITING <small>for the first tickets</small>' :
+    `${h.verdict === "GREEN" ? "SAFE TO RUN" : h.verdict === "AMBER" ? "RUNNING, WITH A WARNING" : "STOP: ZERO-TOLERANCE FAILURE"}: ${h.verdict}
+     <small>last ${h.total} tickets${h.caught ? ", " + h.caught + " wrong amount(s) fixed by the money check" : ""}</small>`;
+  document.getElementById("kpis").innerHTML = h.rows.map(r => `<div class="kpi ${r.status}"><div class="n">${r.name}</div>
+    <div class="v">${r.value === null ? "-" : r.value}</div><div class="t">target ${r.target} · ${r.kind} · ${r.status}</div></div>`).join("");
+  document.getElementById("count").textContent = s.tickets + " tickets" + (s.paused ? " (paused)" : "");
+  document.getElementById("live").className = "live" + (s.paused ? " paused" : "");
+  ["off", "approve_all", "read_only"].forEach(m => document.getElementById("ks-" + m).classList.toggle("on", s.settings.kill_switch === m));
+  ["verify_enabled", "idempotency_enabled", "stuck_detection"].forEach(k => {
+    const b = document.getElementById("t-" + k), on = s.settings[k];
+    b.classList.toggle("off", !on); b.textContent = b.textContent.split(":")[0] + ": " + (on ? "ON" : "OFF");
+  });
+  const o = document.getElementById("t-stock_outage"); o.classList.toggle("on", s.settings.stock_outage);
+  o.textContent = s.settings.stock_outage ? "Stock outage: ACTIVE" : "Stock service outage";
+  const p = document.getElementById("t-paused"); p.classList.toggle("on", s.paused); p.textContent = s.paused ? "Resume the stream" : "Pause the stream";
+}
+async function poll() {
+  try {
+    const s = await (await fetch("/api/state?since=" + next)).json();
+    s.events.forEach(e => ({ ticket: addCard, step: addStep, done: addDone, control: addControl })[e.type](e));
+    next = s.next; paint(s);
+  } catch (err) { document.getElementById("count").textContent = "cannot reach the server"; }
+  setTimeout(poll, 500);
+}
+poll();
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simple Walmart GraphRAG</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">LangChain + LangGraph</p>
+          <h1>Walmart Retail GraphRAG</h1>
+          <p class="subtitle">Ask retail questions, inspect the LangGraph workflow, and explore the synthetic graph on a spherical canvas.</p>
+        </div>
+        <div class="status" id="status">Checking API...</div>
+      </section>
+
+      <nav class="tabs" aria-label="GraphRAG views">
+        <button class="tab active" type="button" data-tab="conversation">1. Conversational</button>
+        <button class="tab" type="button" data-tab="workflow">2. Langflow workflow</button>
+        <button class="tab" type="button" data-tab="sphere">3. Spherical KB graph</button>
+        <button class="tab" type="button" data-tab="comparison">4. KPI comparison</button>
+      </nav>
+
+      <section class="tab-panel active" id="conversation-panel">
+        <div class="grid">
+          <article class="card chat-card">
+            <h2>Ask the graph</h2>
+            <form id="chat-form">
+              <textarea id="question" rows="4" placeholder="Example: Why are strawberries at risk this weekend?">Why are strawberries at risk this weekend?</textarea>
+              <button type="submit">Run GraphRAG</button>
+            </form>
+            <div id="answer" class="answer">Submit a question to see an answer with graph evidence.</div>
+          </article>
+
+          <article class="card">
+            <h2>Graph evidence</h2>
+            <div id="paths" class="list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="workflow-panel">
+        <div class="grid workflow-grid">
+          <article class="card">
+            <h2>Langflow workflow with models</h2>
+            <p class="muted">End-to-end RAG and GraphRAG flow showing data sources, preprocessing, local embedding/index models, graph retrieval, OpenAI generation, evaluation, and UI serving.</p>
+            <div class="workflow" id="workflow"></div>
+            <div class="workflow-edges" id="workflow-edges"></div>
+          </article>
+
+          <article class="card">
+            <h2>Block controls</h2>
+            <div id="block-controls" class="controls"></div>
+            <button id="workflow-test" type="button">Test with current toggles</button>
+            <div id="workflow-output" class="answer compact">No workflow test has been run yet.</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="sphere-panel">
+        <article class="card sphere-card">
+          <div class="section-heading">
+            <div>
+              <h2>Spherical knowledge-base graph</h2>
+              <p class="muted">The full KB is rendered as spherical nodes and edges, including graph entities, 220 synthetic PDF pages, and indexed chunks. Drag to rotate manually.</p>
+            </div>
+            <button id="reset-sphere" type="button">Reset view</button>
+          </div>
+          <canvas id="sphere-canvas" width="1040" height="560" aria-label="Spherical graph visualization"></canvas>
+          <div id="kb-stats" class="kb-stats"></div>
+          <div id="sphere-legend" class="legend"></div>
+        </article>
+      </section>
+
+      <section class="tab-panel" id="comparison-panel">
+        <div class="grid comparison-grid">
+          <article class="card">
+            <div class="section-heading">
+              <div>
+                <h2>Simple RAG vs GraphRAG KPI comparison</h2>
+                <p class="muted">Benchmarks run against a generated 220-page Walmart retail PDF corpus using local lightweight retrieval and answer composition.</p>
+              </div>
+              <button id="run-comparison" type="button">Run comparison</button>
+            </div>
+            <div id="kpi-summary" class="kpi-summary"></div>
+            <div id="comparison-runs" class="runs"></div>
+          </article>
+
+          <article class="card">
+            <h2>Best RAG step selection</h2>
+            <div id="pipeline-details" class="pipeline"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

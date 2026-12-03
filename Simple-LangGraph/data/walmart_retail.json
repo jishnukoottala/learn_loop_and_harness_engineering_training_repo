@@ -1,0 +1,84 @@
+{
+  "nodes": [
+    {
+      "id": "store_101",
+      "type": "store",
+      "name": "Walmart Supercenter 101",
+      "summary": "High-volume Phoenix, Arizona store serving grocery, electronics, and household essentials.",
+      "metrics": { "weekly_sales_usd": 1825000, "inventory_accuracy_pct": 94.2, "pickup_sla_pct": 91.4 }
+    },
+    {
+      "id": "store_207",
+      "type": "store",
+      "name": "Walmart Neighborhood Market 207",
+      "summary": "Dallas, Texas grocery-focused store with high curbside pickup demand.",
+      "metrics": { "weekly_sales_usd": 935000, "inventory_accuracy_pct": 96.7, "pickup_sla_pct": 88.9 }
+    },
+    {
+      "id": "dc_12",
+      "type": "distribution_center",
+      "name": "Regional Distribution Center 12",
+      "summary": "Southwest grocery and general merchandise replenishment hub.",
+      "metrics": { "on_time_dispatch_pct": 89.5, "truck_fill_rate_pct": 83.1 }
+    },
+    {
+      "id": "supplier_fresh_farms",
+      "type": "supplier",
+      "name": "Fresh Farms Produce",
+      "summary": "Supplies packaged salads, berries, and seasonal produce.",
+      "metrics": { "fill_rate_pct": 86.4, "avg_lead_time_days": 3.2 }
+    },
+    {
+      "id": "supplier_homeplus",
+      "type": "supplier",
+      "name": "HomePlus Goods",
+      "summary": "Supplies cleaning products, paper goods, and pantry essentials.",
+      "metrics": { "fill_rate_pct": 97.8, "avg_lead_time_days": 5.4 }
+    },
+    {
+      "id": "product_berries",
+      "type": "product",
+      "name": "Great Value Strawberries 16 oz",
+      "summary": "Fast-moving produce item with weather-sensitive supply.",
+      "metrics": { "sell_through_pct": 92.1, "stockout_risk_pct": 37.0, "margin_pct": 24.5 }
+    },
+    {
+      "id": "product_detergent",
+      "type": "product",
+      "name": "Great Value Laundry Detergent 100 fl oz",
+      "summary": "Stable-demand household consumable often attached to pickup baskets.",
+      "metrics": { "sell_through_pct": 76.4, "stockout_risk_pct": 8.0, "margin_pct": 18.9 }
+    },
+    {
+      "id": "event_promo_weekend",
+      "type": "event",
+      "name": "Rollback Weekend Promotion",
+      "summary": "Friday-to-Sunday promotion increased pickup basket size and produce demand.",
+      "metrics": { "basket_lift_pct": 14.8, "produce_demand_lift_pct": 21.3 }
+    },
+    {
+      "id": "issue_late_trucks",
+      "type": "issue",
+      "name": "Late Refrigerated Trucks",
+      "summary": "Temperature-controlled inbound trucks from Distribution Center 12 arrived after morning stocking windows.",
+      "metrics": { "affected_shipments": 9, "avg_delay_hours": 4.6 }
+    }
+  ],
+  "edges": [
+    { "source": "supplier_fresh_farms", "target": "dc_12", "relationship": "ships_to" },
+    { "source": "supplier_homeplus", "target": "dc_12", "relationship": "ships_to" },
+    { "source": "dc_12", "target": "store_101", "relationship": "replenishes" },
+    { "source": "dc_12", "target": "store_207", "relationship": "replenishes" },
+    { "source": "supplier_fresh_farms", "target": "product_berries", "relationship": "supplies" },
+    { "source": "supplier_homeplus", "target": "product_detergent", "relationship": "supplies" },
+    { "source": "product_berries", "target": "store_101", "relationship": "sold_at" },
+    { "source": "product_berries", "target": "store_207", "relationship": "sold_at" },
+    { "source": "product_detergent", "target": "store_101", "relationship": "sold_at" },
+    { "source": "product_detergent", "target": "store_207", "relationship": "sold_at" },
+    { "source": "event_promo_weekend", "target": "product_berries", "relationship": "increases_demand_for" },
+    { "source": "event_promo_weekend", "target": "store_207", "relationship": "impacts" },
+    { "source": "issue_late_trucks", "target": "dc_12", "relationship": "originates_at" },
+    { "source": "issue_late_trucks", "target": "product_berries", "relationship": "raises_stockout_risk_for" },
+    { "source": "issue_late_trucks", "target": "store_101", "relationship": "impacts" }
+  ]
+}
