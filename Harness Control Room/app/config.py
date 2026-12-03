@@ -15,8 +15,8 @@ _runtime: dict[str, Any] | None = None
 def _file_config() -> dict[str, Any]:
     """Read and validate the immutable configuration source."""
     data = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
-    if len(data) != 21:
-        raise ValueError("harness_config.json must contain exactly 21 keys")
+    if len(data) != 27:
+        raise ValueError("harness_config.json must contain exactly 27 keys")
     return data
 
 

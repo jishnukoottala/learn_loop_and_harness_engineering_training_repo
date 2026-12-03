@@ -34,11 +34,14 @@ app = FastAPI(title="Walmart Harness Control Room")
 
 CONTROL_KEYS = {"scenario", "requests_per_minute", "mode", "model", "guardrail_mode",
                 "context_budget_tokens", "approval_threshold_usd", "tool_retries", "circuit_enabled",
-                "idempotency_enabled", "window_seconds", "flow_mode"}
+                "idempotency_enabled", "window_seconds", "flow_mode", "loop_max_iter", "loop_budget",
+                "loop_stuck", "loop_streak", "loop_repairs", "loop_verify"}
 CHOICES = {"mode": {"mock", "openai"}, "guardrail_mode": {"code", "prompt_only"},
            "requests_per_minute": {6, 12, 30, 60}, "context_budget_tokens": {2000, 4000, 8000},
            "approval_threshold_usd": {0, 50, 100, 250}, "tool_retries": {0, 1, 2, 3},
-           "window_seconds": {60, 300, 900}, "flow_mode": set(FLOW_MODES)}
+           "window_seconds": {60, 300, 900}, "flow_mode": set(FLOW_MODES),
+           "loop_max_iter": {4, 6, 8}, "loop_budget": {0.006, 0.01, 0.014},
+           "loop_stuck": {0, 2, 3, 4}, "loop_streak": {0, 2, 3, 4}, "loop_repairs": {0, 1, 2, 3}}
 
 
 def _public_config() -> dict[str, Any]:
@@ -81,7 +84,7 @@ def _validate_setting(key: str, value: Any) -> None:
         raise HTTPException(422, "unknown scenario")
     if key in CHOICES and value not in CHOICES[key]:
         raise HTTPException(422, f"invalid value for {key}")
-    if key in {"circuit_enabled", "idempotency_enabled"} and not isinstance(value, bool):
+    if key in {"circuit_enabled", "idempotency_enabled", "loop_verify"} and not isinstance(value, bool):
         raise HTTPException(422, f"{key} must be boolean")
     if key == "model" and (not isinstance(value, str) or not value):
         raise HTTPException(422, "model must be a non-empty string")

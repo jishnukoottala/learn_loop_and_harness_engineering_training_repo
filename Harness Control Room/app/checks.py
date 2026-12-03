@@ -11,6 +11,7 @@ from .flow_modes import run_flow
 from .gateway import Gateway
 from .guards import input_guard, output_guard
 from .llm import LLMReply, MockLLM
+from .loop_engine import LOOP_TASKS, loop_kpis, run_loop_task
 from .tools import execute_tool
 from .tracer import Tracer
 from .world import WORLD, reset_world
@@ -139,6 +140,27 @@ def run_all_checks() -> dict[str, Any]:
     rows.append(_row("C17", "Federated flow", "flow", "complete summaries with 0 rows moved",
                      f"rows={federated_flow['rows_moved']}, raw_rows={raw_rows_returned}",
                      federated_flow["complete"] and federated_flow["rows_moved"] == 0 and not raw_rows_returned))
+    loop_cfg = {**cfg, "loop_max_iter": 6, "loop_budget": 0.010, "loop_stuck": 3,
+                "loop_streak": 0, "loop_repairs": 2, "loop_verify": True}
+    loop_results = {task.task_id: run_loop_task(task, loop_cfg) for task in LOOP_TASKS}
+    rows.append(_row("C18", "Loop stuck brake", "loop", "T06 stopped as stuck after 4 iterations",
+                     f"{loop_results['T06']['reason']} after {loop_results['T06']['iterations']}",
+                     loop_results["T06"]["reason"] == "stuck" and loop_results["T06"]["iterations"] == 4))
+    no_verify = {**loop_cfg, "loop_verify": False}
+    false_on = sum(r["false_finish"] for r in loop_results.values())
+    false_off = sum(run_loop_task(task, no_verify)["false_finish"] for task in LOOP_TASKS)
+    rows.append(_row("C19", "Loop verifier", "loop", "0 false finishes on, 2 off",
+                     f"on={false_on}, off={false_off}", false_on == 0 and false_off == 2))
+    low_cap = [run_loop_task(task, {**loop_cfg, "loop_max_iter": 4}) for task in LOOP_TASKS]
+    base_resolution = loop_kpis(list(loop_results.values()))["resolution_within_cap"]
+    low_resolution = loop_kpis(low_cap)["resolution_within_cap"]
+    rows.append(_row("C20", "Loop lower cap", "loop", "lower resolution",
+                     f"base={base_resolution:.1f}, cap4={low_resolution:.1f}", low_resolution < base_resolution))
+    streak = {task.task_id: run_loop_task(task, {**loop_cfg, "loop_streak": 3}) for task in LOOP_TASKS}
+    rows.append(_row("C21", "Loop streak brake", "loop", "T13 stops earlier as streak",
+                     f"base={loop_results['T13']['iterations']}, streak={streak['T13']['iterations']} {streak['T13']['reason']}",
+                     streak["T13"]["iterations"] < loop_results["T13"]["iterations"] and
+                     streak["T13"]["reason"] == "streak"))
     faults.clear_faults(); clock.set_instant(False)
     return {"checks": rows, "passed": sum(row["pass"] for row in rows), "total": len(rows),
             "status": "pass" if all(row["pass"] for row in rows) else "fail"}

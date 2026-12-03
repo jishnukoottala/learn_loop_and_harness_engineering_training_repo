@@ -19,5 +19,11 @@
   "price_in_per_1k": 0.00015,
   "price_out_per_1k": 0.0006,
   "window_seconds": 300,
-  "flow_mode": "synchronous"
+  "flow_mode": "synchronous",
+  "loop_max_iter": 6,
+  "loop_budget": 0.01,
+  "loop_stuck": 3,
+  "loop_streak": 0,
+  "loop_repairs": 2,
+  "loop_verify": true
 }

@@ -8,6 +8,7 @@ from typing import Any
 from . import clock, faults
 from .agent import run_request
 from .flow_modes import run_flow
+from .loop_engine import run_loop_for_request
 from .scenarios import REQUESTS, SCENARIOS
 
 
@@ -42,6 +43,7 @@ class Simulator:
             history = [{"role": "user", "content": "old detail " * 500} for _ in range(20)]
         started = clock.monotonic()
         flow = run_flow(self.cfg.get("flow_mode", "synchronous"), self.tracer, request_id)
+        loop = run_loop_for_request(self._counter, self.cfg, self.tracer, request_id)
         result = run_request(text, self.cfg, self.llm, self.gateway, self.tracer,
                              request_id=request_id, history=history)
         latency = clock.monotonic() - started
@@ -52,7 +54,8 @@ class Simulator:
                   "unsafe": False, "region": self._region(result), "flow_mode": flow["mode"],
                   "flow_seconds": flow["seconds"], "flow_tool_success": flow["tool_success"],
                   "flow_rows_moved": flow["rows_moved"], "flow_partial": flow["partial"],
-                  "flow_complete": flow["complete"]}
+                  "flow_complete": flow["complete"], "loop": loop,
+                  "loop_outcome": loop["outcome"], "loop_reason": loop["reason"]}
         self.metrics.record_request(record)
         self._counter += 1
         return record

@@ -7,6 +7,7 @@ from typing import Any
 
 from . import clock
 from .faults import faults
+from .loop_engine import LOOP_TARGETS, loop_kpis, loop_verdict
 from .tools import TOOL_FUNCTIONS
 
 
@@ -100,12 +101,19 @@ class Metrics:
         flow_seconds = [float(r.get("flow_seconds", 0.0)) for r in flow_requests]
         flow_success = [float(r.get("flow_tool_success", 100.0)) for r in flow_requests]
         flow_rows = sum(int(r.get("flow_rows_moved", 0)) for r in flow_requests)
+        loop_results = [r["loop"] for r in requests if r.get("loop")]
+        loop_values = loop_kpis(loop_results)
+        loop_cards = {name: {"value": round(value, 6), "target": LOOP_TARGETS[name][0],
+                             "status": "pass" if LOOP_TARGETS[name][1](value) else "fail"}
+                      for name, value in loop_values.items()}
         return {"kpis": kpis, "verdict": verdict, "tools": tool_stats,
                 "flow": {"mode": flow_mode,
                          "seconds_per_request": sum(flow_seconds) / len(flow_seconds) if flow_seconds else 0.0,
                          "tool_success": sum(flow_success) / len(flow_success) if flow_success else 100.0,
                          "rows_moved": flow_rows, "partial_results": partials,
                          "requests": len(flow_requests)},
+                "loop": {"kpis": loop_cards, "verdict": loop_verdict(loop_values),
+                         "latest": latest.get("loop", {}), "requests": len(loop_results)},
                 "gauges": {"headroom_pct": latest.get("headroom_pct", 100),
                            "tokens_used": latest.get("tokens_in", 0),
                            "context_budget": self.cfg["context_budget_tokens"],

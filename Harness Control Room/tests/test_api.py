@@ -16,6 +16,8 @@ def test_state_models_control_and_trace(monkeypatch):
     assert response.status_code == 200 and cfg["tool_retries"] == 1
     response = client.post("/api/control", json={"set": {"flow_mode": "asynchronous"}})
     assert response.status_code == 200 and cfg["flow_mode"] == "asynchronous"
+    response = client.post("/api/control", json={"set": {"loop_streak": 3}})
+    assert response.status_code == 200 and cfg["loop_streak"] == 3
     assert client.get("/api/trace/missing").json()["events"] == []
 
 

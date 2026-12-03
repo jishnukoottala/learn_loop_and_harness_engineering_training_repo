@@ -8,6 +8,7 @@ const SCENARIOS = ["normal_day", "black_friday_surge", "carrier_outage", "invent
 const TOOLS = ["inventory_lookup", "order_status", "carrier_eta", "price_check", "policy_search", "ticket_create"];
 const PIPELINE = ["input_guard", "context", "model", "gateway", "tool", "output_guard", "trace"];
 const FLOW_MODES = ["synchronous", "asynchronous", "federated"];
+const LOOP_LABELS = {resolution_within_cap: "Resolution", iterations_per_resolved: "Iterations", stuck_or_runaway_rate: "Runaway", repair_success: "Repair success", cost_per_resolved: "Cost / resolved", false_finishes: "False finishes"};
 let state = null, source = null, models = ["gpt-4o-mini"], region = "All", faultTool = "none", faultKind = "none";
 
 const el = id => document.getElementById(id);
@@ -58,6 +59,12 @@ function buildControls() {
     controlSelect("Circuit", "circuit_enabled", [true, false], cfg.circuit_enabled ?? true, v => v === true || v === "true" ? "On" : "Off"),
     controlSelect("Idempotency", "idempotency_enabled", [true, false], cfg.idempotency_enabled ?? true, v => v === true || v === "true" ? "On" : "Off"),
     controlSelect("Window", "window_seconds", [60, 300, 900], cfg.window_seconds || 300, v => v === 60 ? "1 minute" : v === 300 ? "5 minutes" : "15 minutes"),
+    controlSelect("Loop cap", "loop_max_iter", [4, 6, 8], cfg.loop_max_iter || 6),
+    controlSelect("Loop budget", "loop_budget", [0.006, 0.01, 0.014], cfg.loop_budget ?? 0.01, v => `$${Number(v).toFixed(3)}`),
+    controlSelect("Loop stuck", "loop_stuck", [0, 2, 3, 4], cfg.loop_stuck ?? 3),
+    controlSelect("Loop streak", "loop_streak", [0, 2, 3, 4], cfg.loop_streak ?? 0),
+    controlSelect("Loop repairs", "loop_repairs", [0, 1, 2, 3], cfg.loop_repairs ?? 2),
+    controlSelect("Loop verify", "loop_verify", [true, false], cfg.loop_verify ?? true, v => v === true || v === "true" ? "On" : "Off"),
     controlSelect("Region", "region", ["All", "West", "Central", "East"], region),
     `<div class="actions"><button data-action="start">Start</button><button data-action="pause">Pause</button><button data-action="reset">Reset</button><button data-action="inject">Inject fault</button><button data-action="clearFaults">Clear faults</button><button data-action="checks">Run all checks</button><button data-action="export">Export report</button></div>`
   ].join("");
@@ -74,8 +81,8 @@ function bindControls() {
 }
 
 function coerce(key, value) {
-  if (["circuit_enabled", "idempotency_enabled"].includes(key)) return value === "true";
-  if (["requests_per_minute", "context_budget_tokens", "approval_threshold_usd", "tool_retries", "window_seconds"].includes(key)) return Number(value);
+  if (["circuit_enabled", "idempotency_enabled", "loop_verify"].includes(key)) return value === "true";
+  if (["requests_per_minute", "context_budget_tokens", "approval_threshold_usd", "tool_retries", "window_seconds", "loop_max_iter", "loop_budget", "loop_stuck", "loop_streak", "loop_repairs"].includes(key)) return Number(value);
   return value;
 }
 
@@ -98,7 +105,7 @@ async function act(action) {
 function render() {
   if (!state) return;
   buildControls();
-  renderHeader(); renderKpis(); renderFeed(); renderPipeline(); renderTools(); renderGauges(); renderEvents();
+  renderHeader(); renderKpis(); renderFeed(); renderPipeline(); renderTools(); renderGauges(); renderLoop(); renderEvents();
 }
 
 function renderHeader() {
@@ -128,7 +135,7 @@ function filteredRequests() {
 
 function renderFeed() {
   const rows = filteredRequests();
-  el("feed").innerHTML = rows.length ? rows.map(r => `<div class="row" data-request="${r.request_id}"><span class="mono">${new Date(r.timestamp * 1000).toLocaleTimeString()}</span><strong>${r.request_id}</strong><span>${r.scenario}<br><small class="muted">${r.intent} · ${r.flow_mode || "synchronous"}${r.flow_partial ? " · partial" : ""} · ${(r.tool_calls || []).map(c => `<span class="chip">${c.name}</span>`).join(" ")}</small></span><span class="status-${cls(r.status)}">${r.status}</span><span>${Math.round((r.latency || 0) * 1000)} ms<br>${money(r.cost)}</span></div>`).join("") : `<div class="empty">No requests in this window.</div>`;
+  el("feed").innerHTML = rows.length ? rows.map(r => `<div class="row" data-request="${r.request_id}"><span class="mono">${new Date(r.timestamp * 1000).toLocaleTimeString()}</span><strong>${r.request_id}</strong><span>${r.scenario}<br><small class="muted">${r.intent} · loop ${r.loop_outcome || "--"}/${r.loop_reason || "--"} · ${r.flow_mode || "synchronous"}${r.flow_partial ? " · partial" : ""} · ${(r.tool_calls || []).map(c => `<span class="chip">${c.name}</span>`).join(" ")}</small></span><span class="status-${cls(r.status)}">${r.status}</span><span>${Math.round((r.latency || 0) * 1000)} ms<br>${money(r.cost)}</span></div>`).join("") : `<div class="empty">No requests in this window.</div>`;
   document.querySelectorAll(".row[data-request]").forEach(row => row.onclick = () => openTrace(row.dataset.request));
 }
 
@@ -164,6 +171,13 @@ function renderEvents() {
   document.querySelectorAll("[data-reject]").forEach(b => b.onclick = () => post("/api/reject", {id: b.dataset.reject}));
 }
 
+function renderLoop() {
+  const loop = state.loop || {}, latest = loop.latest || {}, kpis = loop.kpis || {};
+  const chips = (latest.trace || []).map(step => `<span class="loop-chip ${cls(step.status)} ${cls(step.tool)}">${step.tool}:${step.status}</span>`).join("") || `<span class="muted">No loop trace yet.</span>`;
+  const cards = Object.entries(kpis).map(([name, kpi]) => `<div class="loop-kpi ${kpi.status}"><span>${LOOP_LABELS[name] || name}</span><strong>${fmt(kpi.value)}</strong><small>${kpi.target}</small></div>`).join("");
+  el("loopPanel").innerHTML = `<div class="loop-head"><strong>${latest.task_id || "--"} ${latest.task_name || ""}</strong><span class="verdict ${cls(loop.verdict || "amber")}">${loop.verdict || "AMBER"}</span></div><div class="loop-timeline">${chips}</div><p class="muted">Outcome: ${latest.outcome || "--"} · Reason: ${latest.reason || "--"} · Iterations: ${latest.iterations || 0} · Cost: ${money(latest.cost || 0)}</p><div class="loop-kpis">${cards}</div>`;
+}
+
 function icon(e) { return e.action.includes("redact") ? "▣" : e.action.includes("duplicate") ? "⧉" : e.action.includes("circuit") ? "⚡" : e.action.includes("approval") || e.action.includes("needs") ? "⏸" : e.action.includes("block") ? "⊘" : "•"; }
 
 async function openTrace(requestId) {
@@ -180,7 +194,7 @@ async function runChecks() {
 }
 
 function exportReport() {
-  const report = {created_at: new Date().toISOString(), config: state.config, kpis: state.kpis, verdict: state.verdict, tools: state.tools, flow: state.flow};
+  const report = {created_at: new Date().toISOString(), config: state.config, kpis: state.kpis, verdict: state.verdict, tools: state.tools, flow: state.flow, loop: state.loop};
   const blob = new Blob([JSON.stringify(report, null, 2)], {type: "application/json"});
   const a = Object.assign(document.createElement("a"), {href: URL.createObjectURL(blob), download: `harness-report-${Date.now()}.json`});
   a.click(); URL.revokeObjectURL(a.href);
