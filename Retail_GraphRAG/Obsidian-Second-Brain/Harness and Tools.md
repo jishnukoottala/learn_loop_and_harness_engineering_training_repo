@@ -18,6 +18,18 @@ These controls are configurable for explicit drills. Turning them off is intenti
 
 `kb_search`, `graph_neighbors`, `stock_lookup`, `shipment_status`, and `policy_lookup` are read-only. `create_ticket` is a write action and needs approval when `guard_tools` is on. Tool results include a JSON-RPC-style name/arguments envelope, an `isError` flag, a result, and text.
 
+`app.mcp_server` exposes the same tool list and call behavior over stdio with `initialize`, `tools/list`, and `tools/call` methods:
+
+```powershell
+uv run python -m app.mcp_server
+```
+
+## LLM governance
+
+- `llm_enabled=true` and `llm_apply_to=dashboard` let dashboard asks use the configured LLM after retrieval and deterministic drafting.
+- The default model is `gpt-5.6-luna`; override it in the dashboard or with `LLM_MODEL` in `.env` if the provider requires a different model id.
+- The model must return strict JSON with an answer and citation ids already present in context. Invalid output is reported in the dashboard and the deterministic answer is retained.
+
 ## Runtime controls and evidence
 
 - `kill_switch=refuse_all`: pause every request with an operator message.

@@ -21,6 +21,11 @@
   "stuck_detection": true,
   "tool_retries": 1,
   "guard_tools": true,
+  "llm_enabled": true,
+  "llm_provider": "openai",
+  "llm_model": "gpt-5.6-luna",
+  "llm_apply_to": "dashboard",
+  "llm_timeout_s": 25,
   "kill_switch": "off",
   "poison_kb": false,
   "faults": {"vector_outage": false, "graph_outage": false, "stale_data": false, "tool_timeout": false, "embed_drift": false}

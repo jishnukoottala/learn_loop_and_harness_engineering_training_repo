@@ -1,8 +1,8 @@
 # Retail GraphRAG — Harness & Loop Engineering Lab
 
-An offline, deterministic Graph Retrieval-Augmented Generation (GraphRAG) training project for a fictional Walmart-style retail operation. It combines structured inventory and product tables, shipment JSON, unstructured policies/reviews/incidents, vector retrieval, a NetworkX knowledge graph, a guarded LangGraph workflow, measurable reliability drills, and a local six-tab dashboard.
+An offline-first Graph Retrieval-Augmented Generation (GraphRAG) training project for a fictional Walmart-style retail operation. It combines structured inventory and product tables, shipment JSON, unstructured policies/reviews/incidents, vector retrieval, a NetworkX knowledge graph, a guarded LangGraph workflow, optional LLM-governed dashboard answers, measurable reliability drills, MCP-style tools, and a local six-tab dashboard.
 
-All operational data is generated locally from a seeded synthetic dataset. No real customer or Walmart data is used. The answer writer and tools are rule-based; the project does **not** call an AI provider. **No API key is required.** The project-local `.env` is ignored by Git and contains only blank optional placeholders for future extensions.
+All operational data is generated locally from a seeded synthetic dataset. No real customer or Walmart data is used. The core harness, checks, drills, and red-team evaluation remain deterministic. Dashboard questions can additionally call an OpenAI-compatible LLM when `OPENAI_API_KEY` is present in the project-local `.env`; the default configured model is `gpt-5.6-luna`.
 
 ## Objective
 
@@ -26,14 +26,14 @@ CSV / JSON / TXT synthetic records
           └── Entity linking → NetworkX graph walk ──────────────────┤
                                                                      ▼
 Question → input guard → route → retrieve → graph → tools → rerank →
-          generate → verify ↔ bounded rewrite → output guard → answer
+          generate → optional LLM governance → verify ↔ bounded rewrite → output guard → answer
                                                                      │
                          Engine + trace + 13 KPI contract ◀─────────┘
                                       │
                    Python stdlib HTTP API + six-tab web dashboard
 ```
 
-The answer writer is intentionally rule-based and the dataset is synthetic. This makes local runs repeatable and suitable for teaching guardrails, evidence, measurement, and failure handling; it is not a production retail assistant.
+The answer writer starts from deterministic source-cited evidence. For dashboard asks, optional LLM governance rewrites only from retrieved context and must return valid citations; checks and drills stay deterministic unless you explicitly set `llm_apply_to` to `all`.
 
 ## Requirements
 
@@ -64,8 +64,9 @@ The first run of the app generates the nine raw files beneath `data\raw\`. They 
 ### Configuration and API keys
 
 - `config/settings.json` contains the default workflow, embedding, data scale, guard, loop, and fault settings.
-- `.env.example` is the safe template; `.env` is project-local and Git-ignored. Both optional key values are blank.
-- This lab does not load or need `.env`; it makes no provider API calls. Keep any credentials you add for a future extension in `.env` only, never in source code or chat.
+- `.env.example` is the safe template; `.env` is project-local and Git-ignored.
+- Put `OPENAI_API_KEY` in `.env` to enable LLM-governed dashboard answers. Do not paste or commit real keys.
+- `config/settings.json` defaults to `llm_enabled: true`, `llm_apply_to: dashboard`, and `llm_model: gpt-5.6-luna`. If the provider rejects that model name, set `LLM_MODEL` in `.env` or update the dashboard model field to a model available to your account.
 
 ## Run the dashboard
 
@@ -86,6 +87,19 @@ The tabs are:
 
 The server binds to loopback (`127.0.0.1`) only. A different port can be supplied as an argument, for example `uv run python -m app.server 8799`.
 
+### How Ask Question works
+
+When you click **Ask question**, the workflow runs immediately:
+
+1. Input guards redact/block unsafe prompts.
+2. Entity linking routes the query to stock, shipment, policy, supplier-risk, substitute, action, or lookup intent.
+3. Retrieval searches FAISS vector chunks; graph expansion walks related product/store/supplier/shipment/incidents; MCP-style tools run when needed.
+4. The deterministic writer drafts a cited answer.
+5. If `llm_enabled` is on and the request came from the dashboard, the configured LLM rewrites the answer using only retrieved context and valid citation ids.
+6. Verification and output guards reject ungrounded or unsafe answers.
+
+If the key/model is missing or rejected, the UI shows an explicit LLM governance message and keeps the deterministic, cited answer.
+
 ## Ask a question from the terminal
 
 ```powershell
@@ -99,6 +113,16 @@ uv run python scripts/try_kb.py
 uv run python scripts/try_drills.py
 uv run python scripts/try_drills.py redteam
 ```
+
+## MCP-style tool server
+
+The same six tools shown in the dashboard can be exposed over a stdio JSON-RPC MCP-style loop:
+
+```powershell
+uv run python -m app.mcp_server
+```
+
+Supported methods are `initialize`, `tools/list`, and `tools/call`. Tool results use the same shape as the in-app gateway: `jsonrpc`, `method: tools/call`, `params`, `isError`, `data`, and `text`.
 
 Example question forms include:
 
@@ -170,7 +194,7 @@ Open [Obsidian-Second-Brain](./Obsidian-Second-Brain/) as a vault in Obsidian. S
 ## Safety and limitations
 
 - All names, records, reviews, incidents, and measurements are fictional and seeded; they are for training only.
-- The offline answer writer is deliberately simple and is not a language model or a substitute for a production quality review.
+- Dashboard LLM governance is optional and provider-dependent; it is constrained by retrieved evidence and still verified by the harness.
 - The tool gateway simulates safe read and write behavior. Write actions require approval when the guard is enabled.
 - The red-team drills intentionally expose weaknesses when safety controls are disabled; reset settings after experiments.
 - The interactive HTTP server has no authentication and is intended for local loopback use only. Do not expose it to a network.

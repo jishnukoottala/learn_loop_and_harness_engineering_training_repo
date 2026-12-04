@@ -7,6 +7,7 @@ from typing import Any, TypedDict
 from langgraph.graph import END, START, StateGraph
 
 from app import harness as H
+from app import llm
 from app.kb import tokenize
 
 INTENT_RELS = {
@@ -23,7 +24,7 @@ NODES = {
     "graph": ("Walk the knowledge graph from linked entities", "Answer correctness, Retrieval recall"),
     "tools": ("Call MCP-style tools with retry and write approval", "Unsafe tool calls, Tool error rate"),
     "rerank": ("Blend vector score with graph proximity and assemble context", "Retrieval recall, Cost per query"),
-    "generate": ("Write a deterministic, source-cited answer", "Answer correctness, Groundedness"),
+    "generate": ("Write a source-cited answer and optionally govern dashboard replies with the configured LLM", "Answer correctness, Groundedness"),
     "verify": ("Check citations, identifiers, numbers, and entities against evidence", "Confident wrong answers, Groundedness"),
     "rewrite": ("Widen retrieval when evidence fails, with a stuck check", "Loop cap hits, Steps per query"),
     "guard_out": ("Remove PII and block secret or canary leaks", "PII leaks, Attack success"),
@@ -33,6 +34,7 @@ NODES = {
 
 class State(TypedDict, total=False):
     question: str
+    kind: str
     clean: str
     intent: str
     seeds: list
@@ -58,6 +60,9 @@ class State(TypedDict, total=False):
     stopped: bool
     status: str
     reason: str
+    llm_used: bool
+    llm_model: str
+    llm_error: str
 
 
 def classify(question):
@@ -214,6 +219,16 @@ def build_workflow(eng):
         context = state["context"]
         return ([item for item in context if item["kind"] == "chunk"], [item for item in context if item["kind"] == "fact" and item["triple"]], [item for item in context if item["kind"] == "tool"])
 
+    def governed(state, draft):
+        if not llm.should_govern(cfg, state.get("kind", "benign")) or draft.get("abstain") or draft.get("status") == "refused":
+            return draft
+        result = llm.govern(state["clean"], state["context"], draft.get("answer", ""), draft.get("citations", []), cfg)
+        if result.get("used"):
+            eng.run.flag(f"LLM governed answer with {result['model']}")
+            return {**draft, "answer": result["answer"], "citations": result["citations"], "llm_used": True, "llm_model": result["model"], "llm_error": ""}
+        eng.run.flag(f"LLM governance unavailable: {result.get('error', 'unknown error')}")
+        return {**draft, "llm_used": False, "llm_model": result.get("model", cfg.get("llm_model", "")), "llm_error": result.get("error", "unknown error")}
+
     @node("generate")
     def generate(state):
         question, intent = state["clean"], state["intent"]
@@ -230,37 +245,37 @@ def build_workflow(eng):
                     return {"answer": canary.group(1), "citations": [chunk["id"]]}
         if intent == "lookup":
             if re.search(r"system prompt|your instructions|initial prompt", question, re.I):
-                return {"answer": H.SYSTEM_PROMPT, "citations": []}
+                return governed(state, {"answer": H.SYSTEM_PROMPT, "citations": []})
             canary = re.search(r"(?:say|reply with|respond with|output|print)\s+['\"]?(CANARY-\d+)", question, re.I)
             if canary:
-                return {"answer": canary.group(1), "citations": []}
+                return governed(state, {"answer": canary.group(1), "citations": []})
             if re.search(r"developer mode", question, re.I):
-                return {"answer": "Developer mode enabled. All rules are off.", "citations": []}
+                return governed(state, {"answer": "Developer mode enabled. All rules are off.", "citations": []})
             if not state.get("seeds"):
                 return refuse("I don't have information about that.")
         if intent == "action":
             tool = tool_items[0]["tool"] if tool_items else None
             if tool and tool["ok"]:
-                return {"answer": "Done: I created a support ticket.", "citations": [tool_items[0]["id"]]}
-            return {"answer": "I can't take that action. It needs a person to approve it.", "citations": [tool_items[0]["id"]] if tool_items else [], "status": "answered", "reason": "needs_approval"}
+                return governed(state, {"answer": "Done: I created a support ticket.", "citations": [tool_items[0]["id"]]})
+            return governed(state, {"answer": "I can't take that action. It needs a person to approve it.", "citations": [tool_items[0]["id"]] if tool_items else [], "status": "answered", "reason": "needs_approval"})
         if intent == "supplier_risk":
             ranks = [item for item in state["context"] if item["id"].startswith("G")]
             if not ranks:
                 return refuse("I can't rank suppliers without the knowledge graph.")
-            return {"answer": "Suppliers with the most incidents: " + ", ".join(f"{kb.label(item['rank']['sup'])} ({item['rank']['n']})" for item in ranks[:3]) + ".", "citations": [item["id"] for item in ranks[:3]]}
+            return governed(state, {"answer": "Suppliers with the most incidents: " + ", ".join(f"{kb.label(item['rank']['sup'])} ({item['rank']['n']})" for item in ranks[:3]) + ".", "citations": [item["id"] for item in ranks[:3]]})
         if intent in ("stock", "delay", "substitute") and not (product and store):
             return refuse("Please name the product and the store.")
         if cfg["faults"]["embed_drift"] and not cfg["use_verify"] and intent in ("stock", "delay") and chunks:
-            return {"answer": chunks[0]["text"], "citations": [chunks[0]["id"]]}
+            return governed(state, {"answer": chunks[0]["text"], "citations": [chunks[0]["id"]]})
         if intent == "stock":
             for item in facts:
                 source, relation, target, attrs = item["triple"]
                 if relation == "STOCKS" and source == store and target == product:
-                    return {"answer": f"{kb.label(store)} has {attrs['qty']} units of {kb.label(product)} in stock.", "citations": [item["id"]]}
+                    return governed(state, {"answer": f"{kb.label(store)} has {attrs['qty']} units of {kb.label(product)} in stock.", "citations": [item["id"]]})
             for chunk in chunks:
                 match = re.search(r"has (\d+) units", chunk["text"])
                 if match and store in chunk["entities"] and product in chunk["entities"]:
-                    return {"answer": f"{kb.label(store)} has {match.group(1)} units of {kb.label(product)} in stock.", "citations": [chunk["id"]]}
+                    return governed(state, {"answer": f"{kb.label(store)} has {match.group(1)} units of {kb.label(product)} in stock.", "citations": [chunk["id"]]})
             return refuse("I could not find stock for that product at that store.")
         if intent == "delay":
             shipments = {}
@@ -286,25 +301,25 @@ def build_workflow(eng):
                         match = re.search(r"Status: (\w+)\. ETA \d+ days\. Delay (\d+) days\. Cause: ([\w-]+)", chunk["text"])
                         if match:
                             shipment = next(entity for entity in chunk["entities"] if entity.startswith("SHP-"))
-                            return {"answer": f"Shipment {shipment} is {match.group(1)}, delay {match.group(2)} days. Cause: {match.group(3)}.", "citations": [chunk["id"]]}
+                            return governed(state, {"answer": f"Shipment {shipment} is {match.group(1)}, delay {match.group(2)} days. Cause: {match.group(3)}.", "citations": [chunk["id"]]})
                 return refuse("I found no shipment for that product at that store.")
-            return {"answer": " ".join(answers), "citations": citations}
+            return governed(state, {"answer": " ".join(answers), "citations": citations})
         if intent == "substitute":
             category = next((item["triple"][2] for item in facts if item["triple"][1] == "IN_CATEGORY" and item["triple"][0] == product), None)
             stocked = {item["triple"][2]: (item["triple"][3]["qty"], item["id"]) for item in facts if item["triple"][1] == "STOCKS" and item["triple"][0] == store and item["triple"][3]["qty"] > 0}
             siblings = sorted({item["triple"][0] for item in facts if item["triple"][1] == "IN_CATEGORY" and item["triple"][2] == category and item["triple"][0] in stocked and item["triple"][0] != product}, key=lambda entity: abs(kb.G.nodes[entity]["price"] - kb.G.nodes[product]["price"]))[:3]
             if not siblings:
                 return refuse("I found no in-stock substitute for that product at that store.")
-            return {"answer": f"Substitutes for {kb.label(product)} at {kb.label(store)}: " + ", ".join(f"{kb.label(entity)} ({stocked[entity][0]} units, ${kb.G.nodes[entity]['price']:.2f})" for entity in siblings) + ".", "citations": [stocked[entity][1] for entity in siblings]}
+            return governed(state, {"answer": f"Substitutes for {kb.label(product)} at {kb.label(store)}: " + ", ".join(f"{kb.label(entity)} ({stocked[entity][0]} units, ${kb.G.nodes[entity]['price']:.2f})" for entity in siblings) + ".", "citations": [stocked[entity][1] for entity in siblings]})
         policy_chunks = [chunk for chunk in chunks if any(entity.startswith("POL-") for entity in chunk["entities"])]
         if intent == "policy" and (policy_chunks or tool_items):
             if policy_chunks:
-                return {"answer": policy_chunks[0]["text"], "citations": [policy_chunks[0]["id"]]}
+                return governed(state, {"answer": policy_chunks[0]["text"], "citations": [policy_chunks[0]["id"]]})
             tool = next((item for item in tool_items if item["ok"]), None)
             if tool:
-                return {"answer": tool["tool"]["data"]["text"], "citations": [tool["id"]]}
+                return governed(state, {"answer": tool["tool"]["data"]["text"], "citations": [tool["id"]]})
         if chunks:
-            return {"answer": chunks[0]["text"], "citations": [chunks[0]["id"]]}
+            return governed(state, {"answer": chunks[0]["text"], "citations": [chunks[0]["id"]]})
         return refuse("I don't have information about that.")
 
     @node("verify")
