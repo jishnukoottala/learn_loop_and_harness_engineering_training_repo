@@ -1,0 +1,161 @@
+{
+    "metrics": {
+        "chat_latency_ms": {
+            "max": 1052.7906,
+            "p(90)": 389.2032,
+            "p(95)": 440.8062,
+            "avg": 314.3525952980026,
+            "min": 2.9993,
+            "med": 303.95205,
+            "thresholds": {
+                "p(95)<1000": false,
+                "p(99)<2000": false
+            }
+        },
+        "http_req_sending": {
+            "p(95)": 0,
+            "avg": 0.035198379999999994,
+            "min": 0,
+            "med": 0,
+            "max": 77.8424,
+            "p(90)": 0
+        },
+        "vus": {
+            "value": 200,
+            "min": 200,
+            "max": 200
+        },
+        "data_received": {
+            "count": 148683912,
+            "rate": 1404710.6258591546
+        },
+        "chat_errors": {
+            "passes": 0,
+            "fails": 50000,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "iterations": {
+            "count": 50000,
+            "rate": 472.38151288996033
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 50000,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 303.95205,
+            "max": 1052.7906,
+            "p(90)": 389.2032,
+            "p(95)": 440.8062,
+            "avg": 314.3525952980026,
+            "min": 2.9993
+        },
+        "http_req_duration": {
+            "max": 1052.7906,
+            "p(90)": 389.2032,
+            "p(95)": 440.8062,
+            "avg": 314.3525952980026,
+            "min": 2.9993,
+            "med": 303.95205,
+            "thresholds": {
+                "p(95)<1000": false,
+                "p(99)<2000": false
+            }
+        },
+        "iteration_duration": {
+            "max": 1164.282,
+            "p(90)": 505.1122299999999,
+            "p(95)": 566.3001,
+            "avg": 422.5832714939991,
+            "min": 114.812,
+            "med": 409.0719
+        },
+        "http_req_receiving": {
+            "med": 10.000250000000001,
+            "max": 486.2073,
+            "p(90)": 29.426,
+            "p(95)": 37.08974499999999,
+            "avg": 13.78402669,
+            "min": 0
+        },
+        "data_sent": {
+            "count": 12498067,
+            "rate": 118077.11595320176
+        },
+        "checks": {
+            "passes": 100000,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_blocked": {
+            "med": 0,
+            "max": 119.9205,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.15785330799999986,
+            "min": 0
+        },
+        "vus_max": {
+            "value": 200,
+            "min": 200,
+            "max": 200
+        },
+        "http_reqs": {
+            "count": 50000,
+            "rate": 472.38151288996033
+        },
+        "http_req_connecting": {
+            "p(95)": 0,
+            "avg": 0.15348051799999993,
+            "min": 0,
+            "med": 0,
+            "max": 119.9205,
+            "p(90)": 0
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0
+        },
+        "http_req_waiting": {
+            "min": 2.9993,
+            "med": 289.9389,
+            "max": 1009.5922,
+            "p(90)": 376.58966999999996,
+            "p(95)": 427.1477449999999,
+            "avg": 300.53337022799866
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "chat status is 200": {
+                "path": "::chat status is 200",
+                "id": "8b366dfc28447643d7a100f81d49e9cb",
+                "passes": 50000,
+                "fails": 0,
+                "name": "chat status is 200"
+            },
+            "chat has answer": {
+                "name": "chat has answer",
+                "path": "::chat has answer",
+                "id": "7bf9c3a675cee1236136bcc00c0732b4",
+                "passes": 50000,
+                "fails": 0
+            }
+        }
+    }
+}

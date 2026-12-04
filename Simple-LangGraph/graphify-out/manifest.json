@@ -1,0 +1,78 @@
+{
+  "app.py": {
+    "mtime": 1796274696.0664747,
+    "seen": 1796361679.1105428,
+    "ast_hash": "880f31e171cf1a058d1ef9fe0eb620c8",
+    "semantic_hash": "880f31e171cf1a058d1ef9fe0eb620c8"
+  },
+  "data/walmart_retail.json": {
+    "mtime": 1796271909.1113122,
+    "seen": 1796361679.1107848,
+    "ast_hash": "3475f995acbc65825362988746ca01f7",
+    "semantic_hash": "3475f995acbc65825362988746ca01f7",
+    "ast_empty": true
+  },
+  "graphrag.py": {
+    "mtime": 1796274696.0544636,
+    "seen": 1796361679.1107905,
+    "ast_hash": "5b6286fa6c7f5ba921e1b16234c7c15a",
+    "semantic_hash": "5b6286fa6c7f5ba921e1b16234c7c15a"
+  },
+  "load-tests/k6-50000-summary.json": {
+    "mtime": 1796359404.9329093,
+    "seen": 1796361679.1109226,
+    "ast_hash": "7e3eb81f53c995e468ba949b616861e2",
+    "semantic_hash": "7e3eb81f53c995e468ba949b616861e2",
+    "ast_empty": true
+  },
+  "load-tests/k6-graphrag-load.js": {
+    "mtime": 1796358892.0335712,
+    "seen": 1796361679.1109252,
+    "ast_hash": "153e74241c7f051fa3362df790381df8",
+    "semantic_hash": "153e74241c7f051fa3362df790381df8"
+  },
+  "load-tests/k6-smoke-summary.json": {
+    "mtime": 1796359164.990077,
+    "seen": 1796361679.1110544,
+    "ast_hash": "1d5e8c971f86eba0f79e7c728218e3dc",
+    "semantic_hash": "1d5e8c971f86eba0f79e7c728218e3dc",
+    "ast_empty": true
+  },
+  "pyproject.toml": {
+    "mtime": 1796361375.1263034,
+    "seen": 1796361679.111057,
+    "ast_hash": "6436f2fed46842a2022f5221caaab02f",
+    "semantic_hash": "6436f2fed46842a2022f5221caaab02f"
+  },
+  "rag_benchmark.py": {
+    "mtime": 1796274696.060473,
+    "seen": 1796361679.111174,
+    "ast_hash": "44554e68253318fb7447c23952cf0044",
+    "semantic_hash": "44554e68253318fb7447c23952cf0044"
+  },
+  "src/simple_langgraph/__init__.py": {
+    "mtime": 1796360930.155593,
+    "seen": 1796361679.1112883,
+    "ast_hash": "4e78e421538bce8bdffb984f9ee6b89a",
+    "semantic_hash": "4e78e421538bce8bdffb984f9ee6b89a"
+  },
+  "static/app.js": {
+    "mtime": 1796274723.9882789,
+    "seen": 1796361679.1114118,
+    "ast_hash": "3032f561c53a642822d44e48e6fe1762",
+    "semantic_hash": "3032f561c53a642822d44e48e6fe1762"
+  },
+  "static/style.css": {
+    "mtime": 1796274734.403794,
+    "seen": 1796361679.11153,
+    "ast_hash": "0e3ce513482969fdb8e1f04a300c640b",
+    "semantic_hash": "0e3ce513482969fdb8e1f04a300c640b",
+    "ast_empty": true
+  },
+  "tests/test_graphrag.py": {
+    "mtime": 1796274748.1958692,
+    "seen": 1796361679.1115336,
+    "ast_hash": "39f18045f6c2f23f94fb2d7e66105335",
+    "semantic_hash": "39f18045f6c2f23f94fb2d7e66105335"
+  }
+}

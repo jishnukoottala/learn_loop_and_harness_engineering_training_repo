@@ -1,0 +1,28 @@
+{
+  "main": {
+    "id": "simple-langgraph-second-brain",
+    "type": "split",
+    "children": [
+      {
+        "id": "start-here",
+        "type": "leaf",
+        "state": {
+          "type": "markdown",
+          "state": {
+            "file": "Start Here.md",
+            "mode": "source"
+          }
+        }
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": { "id": "left", "type": "split", "children": [], "direction": "horizontal", "width": 300 },
+  "right": { "id": "right", "type": "split", "children": [], "direction": "horizontal", "width": 300 },
+  "active": "start-here",
+  "lastOpenFiles": [
+    "Start Here.md",
+    "10-Maps-of-Content/Simple-LangGraph MOC.md",
+    "40-KPIs-and-Load-Testing/Load Testing KPI Comparison.md"
+  ]
+}

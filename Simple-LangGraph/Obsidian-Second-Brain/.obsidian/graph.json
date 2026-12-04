@@ -1,0 +1,15 @@
+{
+  "collapse-filter": false,
+  "search": "",
+  "showTags": true,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    { "query": "tag:#moc", "color": { "a": 1, "rgb": 14701138 } },
+    { "query": "tag:#runbook", "color": { "a": 1, "rgb": 11657298 } },
+    { "query": "tag:#kpi", "color": { "a": 1, "rgb": 5431378 } },
+    { "query": "tag:#decision", "color": { "a": 1, "rgb": 16755200 } }
+  ]
+}

@@ -1,0 +1,666 @@
+2026-12-03 20:43:34,442 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-12-03 20:43:34,583 INFO o.a.j.JMeter: Loading user properties from: C:\Users\aiuser69\.copilot\session-state\ab8058e4-c252-4a86-a342-60a4e1bc729f\files\load-tools\apache-jmeter-5.6.3\bin\user.properties
+2026-12-03 20:43:34,583 INFO o.a.j.JMeter: Loading system properties from: C:\Users\aiuser69\.copilot\session-state\ab8058e4-c252-4a86-a342-60a4e1bc729f\files\load-tools\apache-jmeter-5.6.3\bin\system.properties
+2026-12-03 20:43:34,584 INFO o.a.j.JMeter: Setting JMeter property: THREADS=200
+2026-12-03 20:43:34,584 INFO o.a.j.JMeter: Setting JMeter property: LOOPS=250
+2026-12-03 20:43:34,591 INFO o.a.j.JMeter: Setting JMeter property: RESULTS_FILE=$results
+2026-12-03 20:43:34,602 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-03 20:43:34,602 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-03 20:43:34,602 INFO o.a.j.JMeter: java.version=21.0.13.1
+2026-12-03 20:43:34,602 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-03 20:43:34,602 INFO o.a.j.JMeter: os.name=Windows 11
+2026-12-03 20:43:34,602 INFO o.a.j.JMeter: os.arch=amd64
+2026-12-03 20:43:34,602 INFO o.a.j.JMeter: os.version=10.0
+2026-12-03 20:43:34,602 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-03 20:43:34,602 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-03 20:43:34,603 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-12-03 20:43:34,603 INFO o.a.j.JMeter: Available Processors =2
+2026-12-03 20:43:34,681 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-12-03 20:43:34,681 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-12-03 20:43:34,681 INFO o.a.j.JMeter: JMeterHome=C:\Users\aiuser69\.copilot\session-state\ab8058e4-c252-4a86-a342-60a4e1bc729f\files\load-tools\apache-jmeter-5.6.3
+2026-12-03 20:43:34,681 INFO o.a.j.JMeter: user.dir  =C:\Users\aiuser69\Documents\Harness_and_Loop_Engineering\Simple-LangGraph
+2026-12-03 20:43:34,682 INFO o.a.j.JMeter: PWD       =C:\Users\aiuser69\Documents\Harness_and_Loop_Engineering\Simple-LangGraph
+2026-12-03 20:43:34,708 INFO o.a.j.JMeter: IP: 10.50.1.7 Name: vm69 FullName: vm69.y21nldxvnjeudpbg4fac3yehcf.dx.internal.cloudapp.net
+2026-12-03 20:43:34,726 INFO o.a.j.s.FileServer: Default base='C:\Users\aiuser69\Documents\Harness_and_Loop_Engineering\Simple-LangGraph'
+2026-12-03 20:43:34,727 INFO o.a.j.s.FileServer: Set new base='C:\Users\aiuser69\Documents\Harness_and_Loop_Engineering\Simple-LangGraph\load-tests'
+2026-12-03 20:43:35,108 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-03 20:43:35,155 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-03 20:43:35,158 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-03 20:43:35,162 INFO o.a.j.s.SaveService: Loading file: C:\Users\aiuser69\Documents\Harness_and_Loop_Engineering\Simple-LangGraph\load-tests\jmeter-graphrag-load.jmx
+2026-12-03 20:43:35,230 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 20:43:35,230 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 20:43:35,231 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 20:43:35,231 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 20:43:35,231 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-03 20:43:35,231 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-03 20:43:35,273 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-03 20:43:35,308 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-03 20:43:35,308 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-03 20:43:35,310 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-03 20:43:35,324 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-03 20:43:35,324 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-03 20:43:35,430 INFO o.a.j.JMeter: Running test (1796359415430)
+2026-12-03 20:43:35,469 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : 50000 synthetic user iterations
+2026-12-03 20:43:35,469 INFO o.a.j.e.StandardJMeterEngine: Starting 200 threads for group 50000 synthetic user iterations.
+2026-12-03 20:43:35,469 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-03 20:43:35,469 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=200 ramp-up=120 delayedStart=false
+2026-12-03 20:43:35,539 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-1
+2026-12-03 20:43:35,635 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-03 20:43:35,636 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-03 20:43:35,714 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = vm69
+2026-12-03 20:43:35,723 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-03 20:43:35,725 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-03 20:43:35,725 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-03 20:43:35,726 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-03 20:43:35,726 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-03 20:43:35,855 INFO o.a.j.r.Summariser: summary +      1 in 00:00:00 =    2.4/s Avg:    37 Min:    37 Max:    37 Err:     0 (0.00%) Active: 1 Started: 1 Finished: 0
+2026-12-03 20:43:36,255 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-2
+2026-12-03 20:43:36,798 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-3
+2026-12-03 20:43:37,386 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-4
+2026-12-03 20:43:37,446 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-1
+2026-12-03 20:43:37,446 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-1
+2026-12-03 20:43:38,034 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-5
+2026-12-03 20:43:38,600 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-6
+2026-12-03 20:43:38,705 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-2
+2026-12-03 20:43:38,706 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-2
+2026-12-03 20:43:39,250 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-7
+2026-12-03 20:43:39,803 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-8
+2026-12-03 20:43:40,127 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-3
+2026-12-03 20:43:40,127 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-3
+2026-12-03 20:43:40,440 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-9
+2026-12-03 20:43:40,983 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-10
+2026-12-03 20:43:41,323 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-4
+2026-12-03 20:43:41,323 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-4
+2026-12-03 20:43:41,544 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-5
+2026-12-03 20:43:41,545 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-5
+2026-12-03 20:43:41,643 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-11
+2026-12-03 20:43:42,095 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-6
+2026-12-03 20:43:42,095 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-6
+2026-12-03 20:43:42,182 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-12
+2026-12-03 20:43:42,365 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-7
+2026-12-03 20:43:42,365 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-7
+2026-12-03 20:43:42,782 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-13
+2026-12-03 20:43:43,382 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-14
+2026-12-03 20:43:43,394 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-8
+2026-12-03 20:43:43,394 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-8
+2026-12-03 20:43:43,970 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-9
+2026-12-03 20:43:43,970 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-9
+2026-12-03 20:43:44,028 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-15
+2026-12-03 20:43:44,390 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-10
+2026-12-03 20:43:44,390 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-10
+2026-12-03 20:43:44,583 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-16
+2026-12-03 20:43:45,252 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-17
+2026-12-03 20:43:45,579 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-11
+2026-12-03 20:43:45,579 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-11
+2026-12-03 20:43:45,781 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-18
+2026-12-03 20:43:45,795 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-12
+2026-12-03 20:43:45,795 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-12
+2026-12-03 20:43:46,378 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-19
+2026-12-03 20:43:46,747 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-13
+2026-12-03 20:43:46,747 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-13
+2026-12-03 20:43:46,976 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-20
+2026-12-03 20:43:47,343 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-14
+2026-12-03 20:43:47,343 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-14
+2026-12-03 20:43:47,587 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-21
+2026-12-03 20:43:48,050 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-15
+2026-12-03 20:43:48,051 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-15
+2026-12-03 20:43:48,169 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-22
+2026-12-03 20:43:48,191 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-16
+2026-12-03 20:43:48,192 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-16
+2026-12-03 20:43:48,768 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-23
+2026-12-03 20:43:49,126 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-17
+2026-12-03 20:43:49,126 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-17
+2026-12-03 20:43:49,370 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-24
+2026-12-03 20:43:49,420 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-18
+2026-12-03 20:43:49,420 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-18
+2026-12-03 20:43:50,035 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-25
+2026-12-03 20:43:50,131 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-19
+2026-12-03 20:43:50,131 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-19
+2026-12-03 20:43:50,594 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-26
+2026-12-03 20:43:50,896 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-20
+2026-12-03 20:43:50,897 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-20
+2026-12-03 20:43:51,224 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-27
+2026-12-03 20:43:51,768 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-28
+2026-12-03 20:43:51,810 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-21
+2026-12-03 20:43:51,810 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-21
+2026-12-03 20:43:52,287 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-22
+2026-12-03 20:43:52,287 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-22
+2026-12-03 20:43:52,367 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-29
+2026-12-03 20:43:52,640 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-23
+2026-12-03 20:43:52,640 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-23
+2026-12-03 20:43:52,999 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-30
+2026-12-03 20:43:53,716 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-31
+2026-12-03 20:43:53,725 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-24
+2026-12-03 20:43:53,725 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-24
+2026-12-03 20:43:53,913 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-25
+2026-12-03 20:43:53,913 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-25
+2026-12-03 20:43:54,165 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-32
+2026-12-03 20:43:54,706 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-27
+2026-12-03 20:43:54,706 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-27
+2026-12-03 20:43:54,768 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-33
+2026-12-03 20:43:55,139 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-26
+2026-12-03 20:43:55,139 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-26
+2026-12-03 20:43:55,364 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-34
+2026-12-03 20:43:56,011 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-35
+2026-12-03 20:43:56,348 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-28
+2026-12-03 20:43:56,348 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-28
+2026-12-03 20:43:56,561 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-36
+2026-12-03 20:43:57,137 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-29
+2026-12-03 20:43:57,137 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-29
+2026-12-03 20:43:57,162 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-37
+2026-12-03 20:43:57,392 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-31
+2026-12-03 20:43:57,392 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-31
+2026-12-03 20:43:57,845 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-38
+2026-12-03 20:43:58,072 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-30
+2026-12-03 20:43:58,072 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-30
+2026-12-03 20:43:58,371 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-39
+2026-12-03 20:43:58,622 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-32
+2026-12-03 20:43:58,623 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-32
+2026-12-03 20:43:58,979 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-40
+2026-12-03 20:43:59,287 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-34
+2026-12-03 20:43:59,288 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-34
+2026-12-03 20:43:59,396 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-33
+2026-12-03 20:43:59,396 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-33
+2026-12-03 20:43:59,579 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-41
+2026-12-03 20:43:59,763 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-35
+2026-12-03 20:43:59,763 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-35
+2026-12-03 20:44:00,004 INFO o.a.j.r.Summariser: summary +   9541 in 00:00:24 =  395.1/s Avg:    15 Min:     2 Max:   460 Err:     0 (0.00%) Active: 6 Started: 41 Finished: 35
+2026-12-03 20:44:00,006 INFO o.a.j.r.Summariser: summary =   9542 in 00:00:25 =  388.3/s Avg:    15 Min:     2 Max:   460 Err:     0 (0.00%)
+2026-12-03 20:44:00,178 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-42
+2026-12-03 20:44:00,263 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-36
+2026-12-03 20:44:00,263 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-36
+2026-12-03 20:44:00,811 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-43
+2026-12-03 20:44:00,883 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-37
+2026-12-03 20:44:00,884 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-37
+2026-12-03 20:44:01,132 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-38
+2026-12-03 20:44:01,132 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-38
+2026-12-03 20:44:01,403 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-44
+2026-12-03 20:44:01,754 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-39
+2026-12-03 20:44:01,754 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-39
+2026-12-03 20:44:02,003 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-45
+2026-12-03 20:44:02,392 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-40
+2026-12-03 20:44:02,392 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-40
+2026-12-03 20:44:02,604 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-46
+2026-12-03 20:44:03,162 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-41
+2026-12-03 20:44:03,163 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-41
+2026-12-03 20:44:03,202 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-47
+2026-12-03 20:44:03,468 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-42
+2026-12-03 20:44:03,468 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-42
+2026-12-03 20:44:03,801 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-48
+2026-12-03 20:44:04,132 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-43
+2026-12-03 20:44:04,132 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-43
+2026-12-03 20:44:04,254 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-44
+2026-12-03 20:44:04,254 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-44
+2026-12-03 20:44:04,401 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-49
+2026-12-03 20:44:04,689 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-45
+2026-12-03 20:44:04,689 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-45
+2026-12-03 20:44:05,002 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-50
+2026-12-03 20:44:05,365 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-46
+2026-12-03 20:44:05,365 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-46
+2026-12-03 20:44:05,609 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-51
+2026-12-03 20:44:05,636 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-47
+2026-12-03 20:44:05,636 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-47
+2026-12-03 20:44:06,201 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-52
+2026-12-03 20:44:06,804 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-53
+2026-12-03 20:44:06,820 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-48
+2026-12-03 20:44:06,820 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-48
+2026-12-03 20:44:07,263 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-49
+2026-12-03 20:44:07,263 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-49
+2026-12-03 20:44:07,400 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-54
+2026-12-03 20:44:07,757 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-50
+2026-12-03 20:44:07,757 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-50
+2026-12-03 20:44:08,006 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-55
+2026-12-03 20:44:08,558 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-51
+2026-12-03 20:44:08,558 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-51
+2026-12-03 20:44:08,599 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-56
+2026-12-03 20:44:09,080 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-52
+2026-12-03 20:44:09,080 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-52
+2026-12-03 20:44:09,196 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-57
+2026-12-03 20:44:09,617 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-53
+2026-12-03 20:44:09,617 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-53
+2026-12-03 20:44:09,796 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-58
+2026-12-03 20:44:10,023 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-54
+2026-12-03 20:44:10,024 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-54
+2026-12-03 20:44:10,396 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-59
+2026-12-03 20:44:10,753 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-55
+2026-12-03 20:44:10,753 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-55
+2026-12-03 20:44:10,994 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-60
+2026-12-03 20:44:11,420 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-56
+2026-12-03 20:44:11,420 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-56
+2026-12-03 20:44:11,595 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-61
+2026-12-03 20:44:11,621 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-57
+2026-12-03 20:44:11,621 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-57
+2026-12-03 20:44:12,164 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-58
+2026-12-03 20:44:12,164 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-58
+2026-12-03 20:44:12,194 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-62
+2026-12-03 20:44:12,711 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-59
+2026-12-03 20:44:12,711 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-59
+2026-12-03 20:44:12,793 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-63
+2026-12-03 20:44:13,326 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-60
+2026-12-03 20:44:13,326 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-60
+2026-12-03 20:44:13,395 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-64
+2026-12-03 20:44:13,830 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-61
+2026-12-03 20:44:13,831 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-61
+2026-12-03 20:44:13,993 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-65
+2026-12-03 20:44:14,185 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-62
+2026-12-03 20:44:14,186 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-62
+2026-12-03 20:44:14,594 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-66
+2026-12-03 20:44:14,911 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-63
+2026-12-03 20:44:14,911 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-63
+2026-12-03 20:44:15,192 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-67
+2026-12-03 20:44:15,281 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-64
+2026-12-03 20:44:15,281 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-64
+2026-12-03 20:44:15,792 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-68
+2026-12-03 20:44:15,900 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-65
+2026-12-03 20:44:15,901 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-65
+2026-12-03 20:44:16,397 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-69
+2026-12-03 20:44:16,768 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-66
+2026-12-03 20:44:16,768 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-66
+2026-12-03 20:44:16,994 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-70
+2026-12-03 20:44:17,410 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-67
+2026-12-03 20:44:17,410 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-67
+2026-12-03 20:44:17,591 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-71
+2026-12-03 20:44:17,802 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-68
+2026-12-03 20:44:17,804 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-68
+2026-12-03 20:44:18,191 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-72
+2026-12-03 20:44:18,267 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-69
+2026-12-03 20:44:18,268 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-69
+2026-12-03 20:44:18,792 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-73
+2026-12-03 20:44:18,805 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-70
+2026-12-03 20:44:18,805 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-70
+2026-12-03 20:44:19,246 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-71
+2026-12-03 20:44:19,247 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-71
+2026-12-03 20:44:19,393 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-74
+2026-12-03 20:44:19,657 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-72
+2026-12-03 20:44:19,657 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-72
+2026-12-03 20:44:19,997 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-75
+2026-12-03 20:44:20,175 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-73
+2026-12-03 20:44:20,175 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-73
+2026-12-03 20:44:20,584 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-74
+2026-12-03 20:44:20,584 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-74
+2026-12-03 20:44:20,592 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-76
+2026-12-03 20:44:21,191 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-77
+2026-12-03 20:44:21,233 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-75
+2026-12-03 20:44:21,233 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-75
+2026-12-03 20:44:21,674 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-76
+2026-12-03 20:44:21,674 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-76
+2026-12-03 20:44:21,792 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-78
+2026-12-03 20:44:22,234 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-77
+2026-12-03 20:44:22,234 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-77
+2026-12-03 20:44:22,390 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-79
+2026-12-03 20:44:22,740 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-78
+2026-12-03 20:44:22,740 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-78
+2026-12-03 20:44:23,001 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-80
+2026-12-03 20:44:23,364 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-79
+2026-12-03 20:44:23,364 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-79
+2026-12-03 20:44:23,591 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-81
+2026-12-03 20:44:24,160 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-80
+2026-12-03 20:44:24,160 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-80
+2026-12-03 20:44:24,168 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-82
+2026-12-03 20:44:24,731 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-83
+2026-12-03 20:44:24,991 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-81
+2026-12-03 20:44:24,991 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-81
+2026-12-03 20:44:25,361 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-84
+2026-12-03 20:44:25,375 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-82
+2026-12-03 20:44:25,375 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-82
+2026-12-03 20:44:25,858 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-83
+2026-12-03 20:44:25,858 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-83
+2026-12-03 20:44:25,937 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-85
+2026-12-03 20:44:26,367 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-84
+2026-12-03 20:44:26,367 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-84
+2026-12-03 20:44:26,530 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-86
+2026-12-03 20:44:26,917 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-85
+2026-12-03 20:44:26,917 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-85
+2026-12-03 20:44:27,156 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-87
+2026-12-03 20:44:27,459 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-86
+2026-12-03 20:44:27,459 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-86
+2026-12-03 20:44:27,730 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-88
+2026-12-03 20:44:28,053 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-87
+2026-12-03 20:44:28,053 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-87
+2026-12-03 20:44:28,330 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-89
+2026-12-03 20:44:28,638 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-88
+2026-12-03 20:44:28,638 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-88
+2026-12-03 20:44:28,930 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-90
+2026-12-03 20:44:29,179 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-89
+2026-12-03 20:44:29,180 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-89
+2026-12-03 20:44:29,529 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-91
+2026-12-03 20:44:29,774 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-90
+2026-12-03 20:44:29,775 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-90
+2026-12-03 20:44:30,000 INFO o.a.j.r.Summariser: summary +  13105 in 00:00:30 =  436.9/s Avg:     7 Min:     2 Max:   206 Err:     0 (0.00%) Active: 1 Started: 91 Finished: 90
+2026-12-03 20:44:30,000 INFO o.a.j.r.Summariser: summary =  22647 in 00:00:55 =  415.0/s Avg:    10 Min:     2 Max:   460 Err:     0 (0.00%)
+2026-12-03 20:44:30,129 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-92
+2026-12-03 20:44:30,396 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-91
+2026-12-03 20:44:30,396 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-91
+2026-12-03 20:44:30,730 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-93
+2026-12-03 20:44:30,968 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-92
+2026-12-03 20:44:30,968 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-92
+2026-12-03 20:44:31,352 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-94
+2026-12-03 20:44:31,584 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-93
+2026-12-03 20:44:31,584 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-93
+2026-12-03 20:44:31,929 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-95
+2026-12-03 20:44:32,147 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-94
+2026-12-03 20:44:32,147 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-94
+2026-12-03 20:44:32,528 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-96
+2026-12-03 20:44:32,803 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-95
+2026-12-03 20:44:32,803 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-95
+2026-12-03 20:44:33,129 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-97
+2026-12-03 20:44:33,369 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-96
+2026-12-03 20:44:33,370 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-96
+2026-12-03 20:44:33,729 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-98
+2026-12-03 20:44:34,154 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-97
+2026-12-03 20:44:34,154 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-97
+2026-12-03 20:44:34,336 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-99
+2026-12-03 20:44:34,928 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-100
+2026-12-03 20:44:34,983 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-98
+2026-12-03 20:44:34,983 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-98
+2026-12-03 20:44:35,470 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-99
+2026-12-03 20:44:35,470 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-99
+2026-12-03 20:44:35,549 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-101
+2026-12-03 20:44:35,957 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-100
+2026-12-03 20:44:35,958 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-100
+2026-12-03 20:44:36,128 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-102
+2026-12-03 20:44:36,486 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-101
+2026-12-03 20:44:36,486 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-101
+2026-12-03 20:44:36,728 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-103
+2026-12-03 20:44:37,022 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-102
+2026-12-03 20:44:37,023 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-102
+2026-12-03 20:44:37,329 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-104
+2026-12-03 20:44:37,586 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-103
+2026-12-03 20:44:37,586 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-103
+2026-12-03 20:44:37,933 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-105
+2026-12-03 20:44:38,157 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-104
+2026-12-03 20:44:38,157 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-104
+2026-12-03 20:44:38,528 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-106
+2026-12-03 20:44:38,704 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-105
+2026-12-03 20:44:38,706 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-105
+2026-12-03 20:44:39,129 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-107
+2026-12-03 20:44:39,291 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-106
+2026-12-03 20:44:39,291 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-106
+2026-12-03 20:44:39,827 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-108
+2026-12-03 20:44:40,148 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-107
+2026-12-03 20:44:40,148 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-107
+2026-12-03 20:44:40,329 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-109
+2026-12-03 20:44:40,849 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-108
+2026-12-03 20:44:40,850 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-108
+2026-12-03 20:44:40,928 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-110
+2026-12-03 20:44:41,345 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-109
+2026-12-03 20:44:41,345 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-109
+2026-12-03 20:44:41,529 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-111
+2026-12-03 20:44:41,885 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-110
+2026-12-03 20:44:41,885 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-110
+2026-12-03 20:44:42,129 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-112
+2026-12-03 20:44:42,393 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-111
+2026-12-03 20:44:42,393 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-111
+2026-12-03 20:44:42,729 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-113
+2026-12-03 20:44:42,958 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-112
+2026-12-03 20:44:42,958 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-112
+2026-12-03 20:44:43,341 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-114
+2026-12-03 20:44:43,547 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-113
+2026-12-03 20:44:43,547 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-113
+2026-12-03 20:44:43,928 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-115
+2026-12-03 20:44:44,094 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-114
+2026-12-03 20:44:44,094 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-114
+2026-12-03 20:44:44,537 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-116
+2026-12-03 20:44:44,664 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-115
+2026-12-03 20:44:44,664 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-115
+2026-12-03 20:44:45,128 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-117
+2026-12-03 20:44:45,299 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-116
+2026-12-03 20:44:45,299 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-116
+2026-12-03 20:44:45,730 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-118
+2026-12-03 20:44:45,948 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-117
+2026-12-03 20:44:45,948 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-117
+2026-12-03 20:44:46,330 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-119
+2026-12-03 20:44:46,507 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-118
+2026-12-03 20:44:46,507 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-118
+2026-12-03 20:44:46,929 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-120
+2026-12-03 20:44:47,363 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-119
+2026-12-03 20:44:47,363 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-119
+2026-12-03 20:44:47,529 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-121
+2026-12-03 20:44:48,055 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-120
+2026-12-03 20:44:48,056 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-120
+2026-12-03 20:44:48,129 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-122
+2026-12-03 20:44:48,606 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-121
+2026-12-03 20:44:48,606 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-121
+2026-12-03 20:44:48,729 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-123
+2026-12-03 20:44:49,095 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-122
+2026-12-03 20:44:49,107 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-122
+2026-12-03 20:44:49,330 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-124
+2026-12-03 20:44:49,637 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-123
+2026-12-03 20:44:49,637 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-123
+2026-12-03 20:44:49,928 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-125
+2026-12-03 20:44:50,141 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-124
+2026-12-03 20:44:50,142 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-124
+2026-12-03 20:44:50,530 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-126
+2026-12-03 20:44:50,728 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-125
+2026-12-03 20:44:50,728 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-125
+2026-12-03 20:44:51,119 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-127
+2026-12-03 20:44:51,257 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-126
+2026-12-03 20:44:51,257 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-126
+2026-12-03 20:44:51,718 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-128
+2026-12-03 20:44:51,888 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-127
+2026-12-03 20:44:51,888 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-127
+2026-12-03 20:44:52,330 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-129
+2026-12-03 20:44:52,465 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-128
+2026-12-03 20:44:52,465 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-128
+2026-12-03 20:44:52,942 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-130
+2026-12-03 20:44:53,321 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-129
+2026-12-03 20:44:53,321 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-129
+2026-12-03 20:44:53,518 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-131
+2026-12-03 20:44:53,953 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-130
+2026-12-03 20:44:53,953 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-130
+2026-12-03 20:44:54,121 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-132
+2026-12-03 20:44:54,441 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-131
+2026-12-03 20:44:54,441 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-131
+2026-12-03 20:44:54,719 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-133
+2026-12-03 20:44:55,017 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-132
+2026-12-03 20:44:55,018 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-132
+2026-12-03 20:44:55,320 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-134
+2026-12-03 20:44:55,549 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-133
+2026-12-03 20:44:55,549 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-133
+2026-12-03 20:44:55,919 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-135
+2026-12-03 20:44:56,104 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-134
+2026-12-03 20:44:56,104 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-134
+2026-12-03 20:44:56,565 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-136
+2026-12-03 20:44:56,641 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-135
+2026-12-03 20:44:56,641 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-135
+2026-12-03 20:44:57,119 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-137
+2026-12-03 20:44:57,228 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-136
+2026-12-03 20:44:57,228 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-136
+2026-12-03 20:44:57,719 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-138
+2026-12-03 20:44:57,817 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-137
+2026-12-03 20:44:57,817 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-137
+2026-12-03 20:44:58,319 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-139
+2026-12-03 20:44:58,426 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-138
+2026-12-03 20:44:58,426 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-138
+2026-12-03 20:44:58,920 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-140
+2026-12-03 20:44:59,369 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-139
+2026-12-03 20:44:59,369 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-139
+2026-12-03 20:44:59,525 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-141
+2026-12-03 20:44:59,879 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-140
+2026-12-03 20:44:59,879 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-140
+2026-12-03 20:45:00,000 INFO o.a.j.r.Summariser: summary +  12484 in 00:00:30 =  416.1/s Avg:     3 Min:     1 Max:   300 Err:     0 (0.00%) Active: 1 Started: 141 Finished: 140
+2026-12-03 20:45:00,001 INFO o.a.j.r.Summariser: summary =  35131 in 00:01:25 =  415.4/s Avg:     8 Min:     1 Max:   460 Err:     0 (0.00%)
+2026-12-03 20:45:00,119 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-142
+2026-12-03 20:45:00,477 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-141
+2026-12-03 20:45:00,477 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-141
+2026-12-03 20:45:00,754 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-143
+2026-12-03 20:45:00,996 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-142
+2026-12-03 20:45:00,996 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-142
+2026-12-03 20:45:01,318 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-144
+2026-12-03 20:45:01,557 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-143
+2026-12-03 20:45:01,557 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-143
+2026-12-03 20:45:01,934 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-145
+2026-12-03 20:45:02,113 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-144
+2026-12-03 20:45:02,113 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-144
+2026-12-03 20:45:02,520 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-146
+2026-12-03 20:45:02,672 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-145
+2026-12-03 20:45:02,672 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-145
+2026-12-03 20:45:03,118 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-147
+2026-12-03 20:45:03,293 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-146
+2026-12-03 20:45:03,293 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-146
+2026-12-03 20:45:03,719 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-148
+2026-12-03 20:45:03,823 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-147
+2026-12-03 20:45:03,823 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-147
+2026-12-03 20:45:04,347 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-149
+2026-12-03 20:45:04,745 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-148
+2026-12-03 20:45:04,745 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-148
+2026-12-03 20:45:04,942 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-150
+2026-12-03 20:45:05,356 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-149
+2026-12-03 20:45:05,356 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-149
+2026-12-03 20:45:05,519 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-151
+2026-12-03 20:45:05,878 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-150
+2026-12-03 20:45:05,878 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-150
+2026-12-03 20:45:06,119 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-152
+2026-12-03 20:45:06,470 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-151
+2026-12-03 20:45:06,470 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-151
+2026-12-03 20:45:06,720 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-153
+2026-12-03 20:45:07,005 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-152
+2026-12-03 20:45:07,005 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-152
+2026-12-03 20:45:07,320 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-154
+2026-12-03 20:45:07,566 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-153
+2026-12-03 20:45:07,566 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-153
+2026-12-03 20:45:07,921 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-155
+2026-12-03 20:45:08,159 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-154
+2026-12-03 20:45:08,160 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-154
+2026-12-03 20:45:08,528 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-156
+2026-12-03 20:45:08,684 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-155
+2026-12-03 20:45:08,684 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-155
+2026-12-03 20:45:09,153 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-157
+2026-12-03 20:45:09,231 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-156
+2026-12-03 20:45:09,231 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-156
+2026-12-03 20:45:09,719 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-158
+2026-12-03 20:45:09,943 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-157
+2026-12-03 20:45:09,943 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-157
+2026-12-03 20:45:10,320 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-159
+2026-12-03 20:45:10,921 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-160
+2026-12-03 20:45:11,109 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-158
+2026-12-03 20:45:11,110 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-158
+2026-12-03 20:45:11,418 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-159
+2026-12-03 20:45:11,418 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-159
+2026-12-03 20:45:11,520 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-161
+2026-12-03 20:45:12,025 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-160
+2026-12-03 20:45:12,026 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-160
+2026-12-03 20:45:12,123 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-162
+2026-12-03 20:45:12,544 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-161
+2026-12-03 20:45:12,544 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-161
+2026-12-03 20:45:12,720 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-163
+2026-12-03 20:45:13,046 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-162
+2026-12-03 20:45:13,046 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-162
+2026-12-03 20:45:13,328 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-164
+2026-12-03 20:45:13,589 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-163
+2026-12-03 20:45:13,589 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-163
+2026-12-03 20:45:13,921 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-165
+2026-12-03 20:45:14,154 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-164
+2026-12-03 20:45:14,154 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-164
+2026-12-03 20:45:14,521 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-166
+2026-12-03 20:45:14,742 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-165
+2026-12-03 20:45:14,742 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-165
+2026-12-03 20:45:15,121 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-167
+2026-12-03 20:45:15,319 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-166
+2026-12-03 20:45:15,319 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-166
+2026-12-03 20:45:15,723 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-168
+2026-12-03 20:45:15,882 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-167
+2026-12-03 20:45:15,882 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-167
+2026-12-03 20:45:16,321 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-169
+2026-12-03 20:45:16,558 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-168
+2026-12-03 20:45:16,558 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-168
+2026-12-03 20:45:16,922 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-170
+2026-12-03 20:45:17,088 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-169
+2026-12-03 20:45:17,088 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-169
+2026-12-03 20:45:17,520 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-171
+2026-12-03 20:45:17,688 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-170
+2026-12-03 20:45:17,688 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-170
+2026-12-03 20:45:18,121 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-172
+2026-12-03 20:45:18,235 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-171
+2026-12-03 20:45:18,236 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-171
+2026-12-03 20:45:18,722 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-173
+2026-12-03 20:45:18,857 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-172
+2026-12-03 20:45:18,857 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-172
+2026-12-03 20:45:19,322 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-174
+2026-12-03 20:45:19,426 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-173
+2026-12-03 20:45:19,426 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-173
+2026-12-03 20:45:19,921 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-175
+2026-12-03 20:45:20,009 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-174
+2026-12-03 20:45:20,009 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-174
+2026-12-03 20:45:20,523 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-176
+2026-12-03 20:45:20,581 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-175
+2026-12-03 20:45:20,582 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-175
+2026-12-03 20:45:21,121 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-177
+2026-12-03 20:45:21,593 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-176
+2026-12-03 20:45:21,594 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-176
+2026-12-03 20:45:21,723 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-178
+2026-12-03 20:45:22,098 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-177
+2026-12-03 20:45:22,098 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-177
+2026-12-03 20:45:22,321 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-179
+2026-12-03 20:45:22,636 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-178
+2026-12-03 20:45:22,636 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-178
+2026-12-03 20:45:22,920 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-180
+2026-12-03 20:45:23,163 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-179
+2026-12-03 20:45:23,163 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-179
+2026-12-03 20:45:23,520 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-181
+2026-12-03 20:45:23,719 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-180
+2026-12-03 20:45:23,719 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-180
+2026-12-03 20:45:24,124 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-182
+2026-12-03 20:45:24,281 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-181
+2026-12-03 20:45:24,282 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-181
+2026-12-03 20:45:24,721 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-183
+2026-12-03 20:45:24,895 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-182
+2026-12-03 20:45:24,896 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-182
+2026-12-03 20:45:25,321 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-184
+2026-12-03 20:45:25,494 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-183
+2026-12-03 20:45:25,494 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-183
+2026-12-03 20:45:25,921 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-185
+2026-12-03 20:45:26,055 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-184
+2026-12-03 20:45:26,055 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-184
+2026-12-03 20:45:26,520 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-186
+2026-12-03 20:45:26,607 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-185
+2026-12-03 20:45:26,608 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-185
+2026-12-03 20:45:27,120 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-187
+2026-12-03 20:45:27,190 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-186
+2026-12-03 20:45:27,190 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-186
+2026-12-03 20:45:27,732 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-188
+2026-12-03 20:45:27,767 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-187
+2026-12-03 20:45:27,767 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-187
+2026-12-03 20:45:28,338 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-189
+2026-12-03 20:45:28,403 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-188
+2026-12-03 20:45:28,403 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-188
+2026-12-03 20:45:28,941 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-190
+2026-12-03 20:45:28,949 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-189
+2026-12-03 20:45:28,949 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-189
+2026-12-03 20:45:29,542 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-190
+2026-12-03 20:45:29,542 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-190
+2026-12-03 20:45:29,547 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-191
+2026-12-03 20:45:30,003 INFO o.a.j.r.Summariser: summary +  12565 in 00:00:30 =  418.8/s Avg:     3 Min:     1 Max:   182 Err:     0 (0.00%) Active: 1 Started: 191 Finished: 190
+2026-12-03 20:45:30,006 INFO o.a.j.r.Summariser: summary =  47696 in 00:01:55 =  416.3/s Avg:     6 Min:     1 Max:   460 Err:     0 (0.00%)
+2026-12-03 20:45:30,147 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-192
+2026-12-03 20:45:30,196 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-191
+2026-12-03 20:45:30,196 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-191
+2026-12-03 20:45:30,750 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-193
+2026-12-03 20:45:30,760 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-192
+2026-12-03 20:45:30,760 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-192
+2026-12-03 20:45:31,350 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-194
+2026-12-03 20:45:31,383 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-193
+2026-12-03 20:45:31,383 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-193
+2026-12-03 20:45:32,032 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-195
+2026-12-03 20:45:32,325 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-194
+2026-12-03 20:45:32,325 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-194
+2026-12-03 20:45:32,548 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-196
+2026-12-03 20:45:32,907 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-195
+2026-12-03 20:45:32,907 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-195
+2026-12-03 20:45:33,149 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-197
+2026-12-03 20:45:33,514 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-196
+2026-12-03 20:45:33,514 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-196
+2026-12-03 20:45:33,751 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-198
+2026-12-03 20:45:33,996 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-197
+2026-12-03 20:45:33,996 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-197
+2026-12-03 20:45:34,350 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-199
+2026-12-03 20:45:34,536 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-198
+2026-12-03 20:45:34,536 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-198
+2026-12-03 20:45:34,949 INFO o.a.j.t.JMeterThread: Thread started: 50000 synthetic user iterations 1-200
+2026-12-03 20:45:35,109 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-199
+2026-12-03 20:45:35,109 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-199
+2026-12-03 20:45:35,636 INFO o.a.j.t.JMeterThread: Thread is done: 50000 synthetic user iterations 1-200
+2026-12-03 20:45:35,636 INFO o.a.j.t.JMeterThread: Thread finished: 50000 synthetic user iterations 1-200
+2026-12-03 20:45:35,636 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-03 20:45:35,638 INFO o.a.j.r.Summariser: summary +   2304 in 00:00:06 =  408.9/s Avg:     3 Min:     1 Max:    74 Err:     0 (0.00%) Active: 0 Started: 200 Finished: 200
+2026-12-03 20:45:35,638 INFO o.a.j.r.Summariser: summary =  50000 in 00:02:00 =  415.9/s Avg:     6 Min:     1 Max:   460 Err:     0 (0.00%)
