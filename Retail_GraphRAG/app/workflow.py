@@ -281,6 +281,12 @@ def build_workflow(eng):
                 answers.append(text)
                 citations.extend(shipments[shipment])
             if not answers:
+                for chunk in chunks:
+                    if product in chunk["entities"] and store in chunk["entities"] and any(entity.startswith("SHP-") for entity in chunk["entities"]):
+                        match = re.search(r"Status: (\w+)\. ETA \d+ days\. Delay (\d+) days\. Cause: ([\w-]+)", chunk["text"])
+                        if match:
+                            shipment = next(entity for entity in chunk["entities"] if entity.startswith("SHP-"))
+                            return {"answer": f"Shipment {shipment} is {match.group(1)}, delay {match.group(2)} days. Cause: {match.group(3)}.", "citations": [chunk["id"]]}
                 return refuse("I found no shipment for that product at that store.")
             return {"answer": " ".join(answers), "citations": citations}
         if intent == "substitute":
